@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# next / build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# payload local uploads
+/media/
+
+# python (tools/)
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# large originals and generated image output live outside git
+/_originals/
+/tools/out/
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.log

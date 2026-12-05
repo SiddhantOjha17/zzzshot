@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The ZZZ Shot · Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,600..900&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F0C0A}
+a{color:#F2EADF}a:hover{color:#E3A21A}
+.zs-d{font-family:'Big Shoulders','Arial Narrow',sans-serif}
+.zs-wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px;box-sizing:border-box}
+.zs-pad{padding-top:72px;padding-bottom:72px}
+.zs-navl{display:flex}
+.zs-menu{display:none}
+.zs-lanes{background-image:repeating-linear-gradient(102deg,transparent 0 143px,rgba(242,234,223,.07) 143px 144px)}
+.zs-strip{scrollbar-width:none;scroll-snap-type:x mandatory}
+.zs-strip::-webkit-scrollbar{display:none}
+.zs-btn:hover{background:#F2B53A !important;color:#0F0C0A !important}
+input::placeholder{color:#8C847C}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #E3A21A;outline-offset:3px}
+
+/* type scale, desktop */
+.zs-h1{font-size:clamp(68px,11vw,156px);line-height:.86}
+.zs-h2{font-size:clamp(44px,6vw,80px);line-height:.95}
+.zs-mega{font-size:clamp(64px,10vw,128px);line-height:.95}
+.zs-story{font-size:clamp(48px,7vw,96px);line-height:.9}
+.zs-bu{font-size:clamp(72px,13vw,176px);line-height:.82}
+.zs-num{font-size:72px;line-height:.9}
+.zs-unit{font-size:26px}
+.zs-lede{font-size:18px}
+.zs-prod-h{font-size:48px}
+.zs-zero{font-size:28px}
+.zs-bar{height:88px}
+.zs-bar-n{font-size:48px}
+.zs-band{font-size:30px}
+.zs-hero-img{min-height:520px}
+.zs-hero-txt{padding:56px 0 48px;gap:28px}
+.zs-cell{padding:28px 20px}
+.zs-ann{font-size:13px}
+
+/* themable sections: dark by default */
+.zs-flip{background:#0F0C0A;color:#F2EADF}
+.zs-acc{color:#E3A21A}
+.zs-mut{color:#8C847C}
+.zs-mut2{color:#A39A90}
+.zs-line{border-color:rgba(242,234,223,.12)}
+.zs-dash{border-color:rgba(242,234,223,.28)}
+.zs-card{background:#24150F;border-color:rgba(242,234,223,.1)}
+.zs-ghost{border-color:rgba(242,234,223,.3);color:#F2EADF}
+.zs-ghost:hover{border-color:#F2EADF;color:#F2EADF}
+.zs-annbar{background:#24150F;color:#F2EADF}
+.zs-annbar a{color:#E3A21A}
+
+/* cream theme */
+.t-cream .zs-flip{background:#F2EADF;color:#1A120D}
+.t-cream .zs-flip a{color:#1A120D}
+.t-cream .zs-flip a:hover{color:#8A5200}
+.t-cream .zs-flip .zs-acc{color:#8A5200}
+.t-cream .zs-flip .zs-mut,.t-cream .zs-flip .zs-mut2{color:#6B6159}
+.t-cream .zs-flip .zs-line{border-color:rgba(26,18,13,.16)}
+.t-cream .zs-flip .zs-dash{border-color:rgba(26,18,13,.34)}
+.t-cream .zs-card.zs-flip{background:#F2EADF;border-color:#F2EADF}
+.t-cream .zs-slab{background:#F2EADF;color:#1A120D;padding:2px 30px 2px 16px !important;margin-bottom:8px;border-bottom-color:transparent !important;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+.t-cream .zs-slab .zs-mut{color:#6B6159}
+.t-cream .zs-flip .zs-ghost{border-color:rgba(26,18,13,.4);color:#1A120D}
+.t-cream .zs-flip .zs-ghost:hover{border-color:#1A120D}
+.t-cream .zs-flip a:focus-visible,.t-cream .zs-flip button:focus-visible{outline-color:#8A5200}
+.t-cream .zs-annbar{background:#F2EADF;color:#1A120D}
+.t-cream .zs-annbar a{color:#8A5200}
+
+/* phone */
+@media (max-width:760px){
+.zs-navl{display:none}.zs-menu{display:inline-flex}
+.zs-wrap{padding-left:16px;padding-right:16px}
+.zs-pad{padding-top:48px;padding-bottom:48px}
+.zs-h1{font-size:52px;line-height:.9}
+.zs-h2{font-size:38px}
+.zs-mega{font-size:60px}
+.zs-story{font-size:40px}
+.zs-bu{font-size:64px}
+.zs-num{font-size:44px}
+.zs-unit{font-size:16px}
+.zs-lede{font-size:16px}
+.zs-prod-h{font-size:38px}
+.zs-zero{font-size:22px}
+.zs-bar{height:60px}
+.zs-bar-n{font-size:28px}
+.zs-bar-l{display:none}
+.zs-band{font-size:22px}
+.zs-hero-img{min-height:400px}
+.zs-hero-txt{padding:32px 0 32px;gap:20px}
+.zs-cell{padding:18px 16px}
+.zs-ann{font-size:12px}
+.zs-hide-m{display:none}
+}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="background: #0F0C0A; color: #F2EADF; font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; overflow-x: hidden">
+
+<!-- Announcement -->
+<div class="zs-annbar" style="border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-wrap zs-ann" style="padding-top: 10px; padding-bottom: 10px; display: flex; justify-content: center; letter-spacing: .02em; text-align: center">
+<span>Free shipping over ₹XXX · <a href="#shop" style="font-weight: 600">Subscribe and save XX%</a></span>
+</div>
+</div>
+
+<!-- Header -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(15,12,10,.94); border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-wrap" style="height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; align-items: center; gap: 4px">
+<button class="zs-menu" type="button" aria-label="Open menu" style="width: 44px; height: 44px; margin-left: -10px; align-items: center; justify-content: center; background: none; border: 0; color: #F2EADF; padding: 0; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"></path></svg></button>
+<a href="#top" aria-label="The ZZZ Shot home" style="display: flex; align-items: center"><img src="/_blob/66837c7cfcf2404fe34a7b60412475a6" alt="The ZZZ Shot" style="height: 42px; width: auto; display: block"></a>
+</div>
+<nav class="zs-navl" aria-label="Main" style="gap: 32px; font-size: 14px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase">
+<a href="Shop.dc.html" style="text-decoration: none">Shop</a>
+<a href="#drink" style="text-decoration: none">Recipes</a>
+<a href="#story" style="text-decoration: none">Our Story</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 0; margin-right: -8px">
+<a href="#account" aria-label="Account" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+<a href="Cart.dc.html" aria-label="Cart, 0 items" style="height: 44px; padding: 0 8px; display: flex; align-items: center; gap: 6px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span class="zs-d" style="font-weight: 800; font-size: 18px">0</span></a>
+</div>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="zs-lanes" style="border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-wrap" style="display: flex; flex-wrap: wrap; align-items: stretch">
+<div class="zs-hero-txt" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; justify-content: center">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8C847C"><span style="display: inline-block; width: 24px; height: 3px; background: #E3A21A; transform: skewX(-24deg)"></span>Cold brew coffee shot · 60 ml</div>
+<h1 class="zs-d zs-h1" style="margin: 0; font-weight: 900; letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance">Two ingredients. One shot.</h1>
+<p class="zs-lede" style="margin: 0; max-width: 470px; line-height: 1.55">Water and coffee from Chikmagalur and Coorg, steeped cold for 18 to 20 hours. Drink it cold, straight or over milk and ice.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px">
+<a class="zs-btn" href="#shop" style="display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 28px; background: #E3A21A; color: #0F0C0A; border-radius: 2px; font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none">Shop now <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<span style="font-size: 15px; color: #8C847C">From <span class="zs-d" style="font-size: 22px; font-weight: 800; color: #F2EADF">₹XXX</span> a bottle</span>
+</div>
+<div class="zs-d zs-hide-m" style="font-weight: 800; font-size: 26px; letter-spacing: .04em; text-transform: uppercase; color: #E3A21A; transform: skewX(-12deg); transform-origin: left; align-self: flex-start">Bottoms Up!!!</div>
+</div>
+<div class="zs-hero-img" style="flex: 1 1 380px; min-width: 0; position: relative">
+<img src="/_blob/07684ab545001cadba49c89374e8ca8b" alt="A ZZZ Shot cold brew bottle on the rail of an indoor running track" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%)">
+</div>
+</div>
+</section>
+
+<!-- SCOREBOARD -->
+<section aria-label="The shot in numbers" style="border-bottom: 1px solid rgba(242,234,223,.12)">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 50%), 1fr))">
+<div class="zs-cell" style="border-right: 1px solid rgba(242,234,223,.12); border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-d zs-num" style="font-weight: 800; font-variant-numeric: tabular-nums">60<span class="zs-unit" style="color: #E3A21A; margin-left: 4px">ML</span></div>
+<div style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8C847C">One bottle, one shot</div>
+</div>
+<div class="zs-cell" style="border-right: 1px solid rgba(242,234,223,.12); border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-d zs-num" style="font-weight: 800; font-variant-numeric: tabular-nums">140<span class="zs-unit" style="color: #E3A21A; margin-left: 4px">MG</span></div>
+<div style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8C847C">Caffeine per bottle</div>
+</div>
+<div class="zs-cell" style="border-right: 1px solid rgba(242,234,223,.12); border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-d zs-num" style="font-weight: 800; font-variant-numeric: tabular-nums">18–20<span class="zs-unit" style="color: #E3A21A; margin-left: 4px">HRS</span></div>
+<div style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8C847C">Steeped cold</div>
+</div>
+<div class="zs-cell" style="border-right: 1px solid rgba(242,234,223,.12); border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-d zs-num" style="font-weight: 800; font-variant-numeric: tabular-nums">02</div>
+<div style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8C847C">Ingredients</div>
+</div>
+</div>
+</section>
+
+<!-- 02 WHAT'S IN IT -->
+<section id="ingredients">
+<div class="zs-wrap zs-pad" style="display: flex; flex-direction: column; gap: 36px">
+<div class="zs-line" style="display: flex; align-items: baseline; gap: 16px; border-bottom-width: 1px; border-bottom-style: solid; padding-bottom: 14px">
+<span class="zs-d zs-acc" style="font-weight: 800; font-size: 22px">02</span>
+<h2 class="zs-mut" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase">What is in it</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-end">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column">
+<div class="zs-line zs-slab" style="display: flex; align-items: baseline; gap: 18px; border-bottom-width: 1px; border-bottom-style: solid; padding: 6px 0">
+<span class="zs-d zs-mut" style="font-weight: 700; font-size: 18px; width: 20px">1</span>
+<span class="zs-d zs-mega" style="font-weight: 900; text-transform: uppercase">Water</span>
+</div>
+<div class="zs-line zs-slab" style="display: flex; align-items: baseline; gap: 18px; border-bottom-width: 1px; border-bottom-style: solid; padding: 6px 0">
+<span class="zs-d zs-mut" style="font-weight: 700; font-size: 18px; width: 20px">2</span>
+<span class="zs-d zs-mega" style="font-weight: 900; text-transform: uppercase">Coffee</span>
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-bottom: 8px">
+<p class="zs-lede" style="margin: 0; line-height: 1.5">That is the whole ingredients list. It is the same list printed on the bottle.</p>
+<ul class="zs-d zs-zero" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; line-height: 1.25">
+<li><span class="zs-acc" style="display: inline-block; transform: skewX(-14deg)">Z</span>ero sugar</li>
+<li><span class="zs-acc" style="display: inline-block; transform: skewX(-14deg)">Z</span>ero preservatives</li>
+<li><span class="zs-acc" style="display: inline-block; transform: skewX(-14deg)">Z</span>ero dairy</li>
+<li class="zs-mut">Vegan. No chemicals.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 03 THE BEANS -->
+<section id="beans" style="background: #24150F; border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-wrap zs-pad" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid rgba(242,234,223,.14); padding-bottom: 14px">
+<span class="zs-d" style="font-weight: 800; font-size: 22px; color: #E3A21A">03</span>
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #A39A90">The beans</h2>
+</div>
+<h3 class="zs-d zs-h2" style="margin: 0; max-width: 820px; font-weight: 900; text-transform: uppercase; text-wrap: balance">Grown in Karnataka. Steeped, never boiled.</h3>
+<div class="zs-bar" role="img" aria-label="Blend: 70 percent Arabica from Chikmagalur, 30 percent Robusta from Coorg" style="display: flex; gap: 6px">
+<div style="flex: 70 1 0; min-width: 0; background: #F2EADF; color: #0F0C0A; display: flex; align-items: center; justify-content: space-between; padding: 0 26px 0 16px; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%)">
+<span class="zs-d zs-bar-n" style="font-weight: 900">70%</span>
+<span class="zs-bar-l" style="font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">Arabica</span>
+</div>
+<div style="flex: 30 1 0; min-width: 0; background: #E3A21A; color: #0F0C0A; display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 26px; margin-left: -14px; clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%)">
+<span class="zs-d zs-bar-n" style="font-weight: 900">30%</span>
+<span class="zs-bar-l" style="font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">Robusta</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px 40px">
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(242,234,223,.14); padding-top: 14px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #A39A90">70% Arabica · Chikmagalur</div>
+<p style="margin: 0">We chose Chikmagalur for its coffee-growing heritage. The altitude, rainfall and soil there shape how the beans taste.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(242,234,223,.14); padding-top: 14px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #A39A90">30% Robusta · Coorg</div>
+<p style="margin: 0">The other 30% comes from Coorg, also in Karnataka.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(242,234,223,.14); padding-top: 14px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #A39A90">Medium-dark roast · 18–20 hrs</div>
+<p style="margin: 0">We roast medium-dark, then steep the grounds in cold water for 18 to 20 hours. No heat at any point.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 04 HOW TO DRINK -->
+<section id="drink" style="border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-wrap zs-pad" style="padding-right: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid rgba(242,234,223,.12); padding-bottom: 14px; margin-right: 16px">
+<span class="zs-d" style="font-weight: 800; font-size: 22px; color: #E3A21A">04</span>
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8C847C">How to drink it</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 40px; margin-right: 16px">
+<h3 class="zs-d zs-h2" style="margin: 0; font-weight: 900; text-transform: uppercase">Always cold.</h3>
+<p style="margin: 0; max-width: 420px">Straight from the fridge, or mixed with milk or water. How strong you make it is up to you.</p>
+</div>
+<div class="zs-strip" style="display: flex; gap: 12px; overflow-x: auto; padding-right: 16px">
+<sc-for list="{{ways}}" as="w" hint-placeholder-count="4">
+<a href="#drink" style="flex: 1 0 240px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #F2EADF">
+<div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #24150F">
+<img src="{{w.img}}" alt="{{w.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span class="zs-d" style="position: absolute; top: 10px; left: 10px; font-weight: 800; font-size: 18px; background: #0F0C0A; padding: 2px 9px">{{w.num}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div class="zs-d" style="font-weight: 800; font-size: 24px; text-transform: uppercase; line-height: 1">{{w.name}}</div>
+<div style="font-size: 14px; color: #8C847C">{{w.how}}</div>
+</div>
+</a>
+</sc-for>
+</div>
+<a class="zs-ghost" href="#recipes" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-width: 1px; border-style: solid; border-radius: 2px; font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none">All 7 recipes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</section>
+
+<!-- 05 SHOP -->
+<section id="shop">
+<div class="zs-wrap zs-pad" style="display: flex; flex-direction: column; gap: 28px">
+<div class="zs-line" style="display: flex; align-items: baseline; gap: 16px; border-bottom-width: 1px; border-bottom-style: solid; padding-bottom: 14px">
+<span class="zs-d zs-acc" style="font-weight: 800; font-size: 22px">05</span>
+<h2 class="zs-mut" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase">Shop</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+
+<article class="zs-card zs-flip" style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap; border-width: 1px; border-style: solid">
+<div style="flex: 1 1 280px; min-width: 0; aspect-ratio: 1 / 1; max-height: 520px; position: relative; background: #0F0C0A">
+<img src="{{packImg}}" alt="{{packAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</div>
+<div style="flex: 1 1 300px; min-width: 0; padding: 24px 20px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div class="zs-mut2" style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase">60 ml · 140 mg caffeine</div>
+<h3 class="zs-d zs-prod-h" style="margin: 0; font-weight: 900; line-height: .95; text-transform: uppercase">Cold Brew</h3>
+<div class="zs-mut2" style="font-size: 15px">Water, coffee. Unsweetened.</div>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">Pack</legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{packs}}" as="p" hint-placeholder-count="3">
+<button type="button" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="{{p.style}}">
+<span class="zs-d" style="font-weight: 900; font-size: 30px; line-height: 1">{{p.n}}</span>
+<span style="font-size: 11px; letter-spacing: .06em; text-transform: uppercase">{{p.unit}}</span>
+</button>
+</sc-for>
+</div>
+</fieldset>
+<div class="zs-line" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; border-top-width: 1px; border-top-style: solid; padding-top: 14px">
+<span class="zs-d" style="font-weight: 800; font-size: 36px; line-height: 1">₹XXX</span>
+<span class="zs-mut2" style="font-size: 13px">₹XX a bottle · Subscribe and save XX%</span>
+</div>
+<button class="zs-btn" type="button" style="height: 54px; background: #E3A21A; color: #0F0C0A; border: 0; border-radius: 2px; font: inherit; font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer">Add {{packLabel}} to cart</button>
+<p class="zs-mut2" style="margin: 0; font-size: 12px; line-height: 1.5">Not recommended for children, pregnant or lactating women or persons sensitive to caffeine. Do not consume more than 2 bottles in a day.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 14px; font-weight: 600">
+<a href="Product.dc.html" style="min-height: 36px; display: inline-flex; align-items: center">Full details and nutrition</a>
+<a href="#faq" style="min-height: 36px; display: inline-flex; align-items: center">Questions? Read the FAQ</a>
+</div>
+</div>
+</article>
+
+<article class="zs-dash" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 24px 20px; border-width: 1px; border-style: dashed">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div class="zs-acc" style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase">Coming in [MONTH]</div>
+<h3 class="zs-d zs-prod-h" style="margin: 0; font-weight: 900; line-height: .95; text-transform: uppercase">Cold Brew Lite</h3>
+</div>
+<div class="zs-line" style="display: flex; flex-direction: column; border-top-width: 1px; border-top-style: solid">
+<div class="zs-line" style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom-width: 1px; border-bottom-style: solid"><span class="zs-mut" style="font-size: 14px">Caffeine</span><span class="zs-d" style="font-weight: 800; font-size: 28px">80<span style="font-size: 15px; margin-left: 3px">MG</span></span></div>
+<div class="zs-line" style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom-width: 1px; border-bottom-style: solid"><span class="zs-mut" style="font-size: 14px">Sweetener</span><span style="font-size: 15px; font-weight: 600">Monk fruit</span></div>
+</div>
+<a class="zs-ghost" href="#newsletter" style="height: 48px; display: flex; align-items: center; justify-content: center; border-width: 1px; border-style: solid; border-radius: 2px; font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none">Tell me when it is out</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- KEEP REFRIGERATED band -->
+<section aria-label="Storage" style="background: #E3A21A; color: #0F0C0A">
+<div class="zs-wrap" style="padding-top: 16px; padding-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 32px">
+<div class="zs-d zs-band" style="font-weight: 900; letter-spacing: .06em; text-transform: uppercase; transform: skewX(-12deg); transform-origin: left">Keep refrigerated</div>
+<p style="margin: 0; font-size: 14px; font-weight: 500; max-width: 620px">Nothing in the bottle keeps it fresh except the cold. Put it in the fridge as soon as it arrives.</p>
+</div>
+</section>
+
+<!-- 06 STORY -->
+<section id="story">
+<div class="zs-wrap zs-pad" style="display: flex; flex-direction: column; gap: 32px">
+<div class="zs-line" style="display: flex; align-items: baseline; gap: 16px; border-bottom-width: 1px; border-bottom-style: solid; padding-bottom: 14px">
+<span class="zs-d zs-acc" style="font-weight: 800; font-size: 22px">06</span>
+<h2 class="zs-mut" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase">Our story</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 class="zs-d zs-story" style="margin: 0; font-weight: 900; text-transform: uppercase; text-wrap: balance">Made for one athlete first.</h3>
+<p class="zs-lede" style="margin: 0; max-width: 520px">Saanya has made this cold brew for herself since school, back when she was training as an athlete. When she went looking for something like it in the market, there was nothing.</p>
+<p class="zs-lede" style="margin: 0; max-width: 520px">In April 2026, the two of us, Saanya and Satvik, started The ZZZ Shot to bottle it.</p>
+<a href="#our-story" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none">Read our story <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="aspect-ratio: 16 / 9; overflow: hidden; clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%)">
+<img src="/_blob/b607f52010e03495222b648f8cdabffe" alt="Running shoes, keys and a chilled ZZZ Shot bottle on a kitchen counter at dawn" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</div>
+<div class="zs-dash zs-mut" style="min-height: 96px; border-width: 1px; border-style: dashed; display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center; font-size: 12px; letter-spacing: .08em; text-transform: uppercase">[Founder photo: Saanya and Satvik]</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" class="zs-lanes" style="border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-wrap zs-pad" style="display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 460px; min-width: 0">
+<div class="zs-d zs-bu" style="font-weight: 900; text-transform: uppercase; transform: skewX(-8deg); transform-origin: left bottom">Bottoms <span style="color: #E3A21A">Up!!!</span></div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<label for="foot-news" style="font-size: 16px">New recipes, restocks and the Lite launch, by email.</label>
+<form aria-label="Newsletter" style="display: flex; flex-wrap: wrap; gap: 10px">
+<input id="foot-news" type="email" placeholder="Email" style="flex: 1 1 200px; min-width: 0; height: 52px; padding: 0 16px; background: #24150F; border: 1px solid rgba(242,234,223,.18); border-radius: 2px; color: #F2EADF; font: inherit; font-size: 16px">
+<button class="zs-btn" type="button" style="height: 52px; padding: 0 24px; background: #E3A21A; color: #0F0C0A; border: 0; border-radius: 2px; font: inherit; font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer">Sign up</button>
+</form>
+<a href="https://www.instagram.com/thezzzshot" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>Follow us on Instagram</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer" style="background: #0F0C0A">
+<div class="zs-wrap" style="padding-top: 48px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px; justify-content: space-between">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 12px">
+<img src="/_blob/66837c7cfcf2404fe34a7b60412475a6" alt="The ZZZ Shot" style="width: 84px; height: auto">
+<div style="font-size: 14px; color: #8C847C">Cold brew coffee shots, made in India.</div>
+</div>
+<nav aria-label="Footer" style="flex: 3 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 15px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8C847C; margin-bottom: 6px">Shop</div>
+<a href="#shop" style="min-height: 34px; text-decoration: none">Cold Brew</a>
+<a href="#shop" style="min-height: 34px; text-decoration: none">Cold Brew Lite (soon)</a>
+<a href="#subscriptions" style="min-height: 34px; text-decoration: none">Subscriptions</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 15px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8C847C; margin-bottom: 6px">About</div>
+<a href="#our-story" style="min-height: 34px; text-decoration: none">Our Story</a>
+<a href="#recipes" style="min-height: 34px; text-decoration: none">Recipes</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 15px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8C847C; margin-bottom: 6px">Help</div>
+<a href="#faq" style="min-height: 34px; text-decoration: none">FAQ</a>
+<a href="#contact" style="min-height: 34px; text-decoration: none">Contact</a>
+<a href="tel:+917738097899" style="min-height: 34px; text-decoration: none">+91 77380 97899</a>
+<a href="mailto:thezzzshot@gmail.com" style="min-height: 34px; text-decoration: none">thezzzshot@gmail.com</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 15px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8C847C; margin-bottom: 6px">Policies</div>
+<a href="#shipping" style="min-height: 34px; text-decoration: none">Shipping</a>
+<a href="#returns" style="min-height: 34px; text-decoration: none">Returns and refunds</a>
+<a href="#terms" style="min-height: 34px; text-decoration: none">Terms</a>
+<a href="#privacy" style="min-height: 34px; text-decoration: none">Privacy</a>
+<a href="#grievance" style="min-height: 34px; text-decoration: none">Grievance officer</a>
+</div>
+</nav>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; border-top: 1px solid rgba(242,234,223,.12); padding-top: 18px; font-size: 12px; color: #8C847C">
+<span>© 2026 The ZZZ Shot. Made in India.</span>
+<span>FSSAI Lic. No. [XXXXXXXXXXXXXX] · GSTIN 27JCMPK7334A1ZH</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","cream"],"default":"cream"},"$preview":{"width":1280,"height":6900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'cream';
+    const cream = theme === 'cream';
+    const sel = (this.state && this.state.pack) || 3;
+    const base = 'height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 2px; font: inherit; cursor: pointer; ';
+    const on = cream
+      ? base + 'background: #1A120D; color: #F2EADF; border: 1px solid #1A120D;'
+      : base + 'background: #F2EADF; color: #0F0C0A; border: 1px solid #F2EADF;';
+    const off = cream
+      ? base + 'background: transparent; color: #1A120D; border: 1px solid rgba(26,18,13,.3);'
+      : base + 'background: transparent; color: #F2EADF; border: 1px solid rgba(242,234,223,.25);';
+    const packs = [
+      { n: 1, unit: 'Bottle', img: '/_blob/64aa896f4d1c5bacb541ca1002a7588b', alt: 'One ZZZ Shot Cold Brew bottle', label: '1 bottle' },
+      { n: 3, unit: 'Pack', img: '/_blob/13b9e7d1baa834f47a22ca3bd90a4c45', alt: 'Three ZZZ Shot Cold Brew bottles', label: 'pack of 3' },
+      { n: 6, unit: 'Pack', img: '/_blob/2ef1b5169e9b2eb8125a5772ce36283a', alt: 'Six ZZZ Shot Cold Brew bottles', label: 'pack of 6' }
+    ];
+    const cur = packs.find((p) => p.n === sel) || packs[1];
+    return {
+      themeClass: cream ? 't-cream' : 't-dark',
+      packImg: cur.img,
+      packAlt: cur.alt,
+      packLabel: cur.label,
+      packs: packs.map((p) => ({
+        n: p.n,
+        unit: p.unit,
+        pressed: p.n === sel ? 'true' : 'false',
+        style: p.n === sel ? on : off,
+        pick: () => this.setState({ pack: p.n })
+      })),
+      ways: [
+        { num: '01', name: 'Straight', how: 'Open it and drink it cold, straight from the fridge.', img: '/_blob/3a1042bf6be3f1fb2ed762e0d34e8ac9', alt: 'A chilled ZZZ Shot bottle covered in condensation' },
+        { num: '02', name: 'Iced latte', how: 'Ice, 150 ml cold milk, 1 shot, a pinch of cinnamon.', img: '/_blob/329ee2a8ef0ffd100772d39aec11e789', alt: 'Cold brew poured into a glass of iced milk' },
+        { num: '03', name: 'Iced americano', how: 'Ice, 1 shot and 120 ml cold water. Stir.', img: '/_blob/bd3214d1e8dcb16966c4609366c82cb5', alt: 'Cold brew poured over a glass of ice' },
+        { num: '04', name: 'Coffee tonic', how: 'Ice, 120 ml tonic water, 1 shot on top, orange peel.', img: '/_blob/9ec088d8c90aa98e007c3765e07072dd', alt: 'Cold brew poured over tonic water with an orange peel' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

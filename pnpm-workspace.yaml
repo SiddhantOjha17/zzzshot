@@ -1,0 +1,5 @@
+# pnpm 11 settings. Only these packages may run install scripts.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true

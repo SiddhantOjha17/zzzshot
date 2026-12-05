@@ -1,0 +1,119 @@
+[
+  {
+    "slug": "track-real",
+    "alt": "A ZZZ Shot Cold Brew bottle standing on the rail of an indoor running track",
+    "real": true,
+    "file": "track-real.jpg",
+    "width": 1125,
+    "height": 2000,
+    "cropped": false
+  },
+  {
+    "slug": "bottle-single",
+    "alt": "One ZZZ Shot Cold Brew bottle, 60 ml",
+    "real": false,
+    "file": "bottle-single.jpg",
+    "width": 1678,
+    "height": 2000,
+    "cropped": true
+  },
+  {
+    "slug": "pack-3",
+    "alt": "Three ZZZ Shot Cold Brew bottles",
+    "real": false,
+    "file": "pack-3.jpg",
+    "width": 1678,
+    "height": 2000,
+    "cropped": true
+  },
+  {
+    "slug": "pack-6",
+    "alt": "Six ZZZ Shot Cold Brew bottles",
+    "real": false,
+    "file": "pack-6.jpg",
+    "width": 2000,
+    "height": 1780,
+    "cropped": true
+  },
+  {
+    "slug": "straight-cold",
+    "alt": "A chilled ZZZ Shot bottle covered in condensation",
+    "real": false,
+    "file": "straight-cold.jpg",
+    "width": 1678,
+    "height": 2000,
+    "cropped": true
+  },
+  {
+    "slug": "iced-latte",
+    "alt": "Cold brew poured into a glass of iced milk",
+    "real": false,
+    "file": "iced-latte.jpg",
+    "width": 1678,
+    "height": 2000,
+    "cropped": true
+  },
+  {
+    "slug": "iced-americano",
+    "alt": "Cold brew poured over a glass of ice",
+    "real": false,
+    "file": "iced-americano.jpg",
+    "width": 1678,
+    "height": 2000,
+    "cropped": true
+  },
+  {
+    "slug": "coffee-tonic",
+    "alt": "Cold brew poured over tonic water with an orange peel",
+    "real": false,
+    "file": "coffee-tonic.jpg",
+    "width": 1678,
+    "height": 2000,
+    "cropped": true
+  },
+  {
+    "slug": "affogato",
+    "alt": "Cold brew poured over a scoop of vanilla ice cream",
+    "real": false,
+    "file": "affogato.jpg",
+    "width": 2000,
+    "height": 1780,
+    "cropped": true
+  },
+  {
+    "slug": "dawn-shoes",
+    "alt": "Running shoes, keys and a chilled ZZZ Shot bottle on a kitchen counter at dawn",
+    "real": false,
+    "file": "dawn-shoes.jpg",
+    "width": 2000,
+    "height": 993,
+    "cropped": true
+  },
+  {
+    "slug": "track-wide",
+    "alt": "A ZZZ Shot bottle on an indoor running track",
+    "real": false,
+    "file": "track-wide.jpg",
+    "width": 2000,
+    "height": 993,
+    "cropped": true
+  },
+  {
+    "slug": "track-night",
+    "alt": "A ZZZ Shot bottle on an indoor running track at night",
+    "real": false,
+    "file": "track-night.jpg",
+    "width": 1254,
+    "height": 2000,
+    "cropped": true
+  },
+  {
+    "slug": "ice-texture",
+    "alt": "Ice cubes in dark cold brew coffee, seen from above",
+    "real": false,
+    "file": "ice-texture.jpg",
+    "width": 2000,
+    "height": 993,
+    "cropped": true
+  }
+]

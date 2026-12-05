@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The ZZZ Shot · Product</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,600..900&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F0C0A}
+a{color:#F2EADF}a:hover{color:#E3A21A}
+.zs-d{font-family:'Big Shoulders','Arial Narrow',sans-serif}
+.zs-wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px;box-sizing:border-box}
+.zs-pad{padding-top:64px;padding-bottom:64px}
+.zs-navl{display:flex}.zs-menu{display:none}
+.zs-show-m{display:none}
+.zs-btn:hover{background:#F2B53A !important;color:#0F0C0A !important}
+.zs-cream a{color:#1A120D}.zs-cream a:hover{color:#8A5200}
+input::placeholder{color:#8C847C}
+.zs-cream input::placeholder{color:#6B6159}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #E3A21A;outline-offset:3px}
+.zs-cream button:focus-visible,.zs-cream a:focus-visible,.zs-cream input:focus-visible{outline-color:#8A5200}
+.zs-h1{font-size:64px;line-height:.92}
+.zs-h2{font-size:clamp(40px,5vw,64px);line-height:.95}
+.zs-mega{font-size:clamp(56px,8vw,104px);line-height:.95}
+.zs-slab{background:#F2EADF;color:#1A120D;padding:2px 30px 2px 16px;margin-bottom:8px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+.zs-thumbs{scrollbar-width:none}
+@media (max-width:760px){
+.zs-navl{display:none}.zs-menu{display:inline-flex}
+.zs-show-m{display:flex}
+.zs-wrap{padding-left:16px;padding-right:16px}
+.zs-pad{padding-top:44px;padding-bottom:44px}
+.zs-h1{font-size:46px}
+.zs-h2{font-size:34px}
+.zs-mega{font-size:52px}
+.zs-gal{padding-left:0 !important;padding-right:0 !important}
+}
+</style>
+</helmet>
+<div style="background: #0F0C0A; color: #F2EADF; font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; overflow-x: clip">
+
+<!-- Announcement -->
+<div style="background: #F2EADF; color: #1A120D">
+<div class="zs-wrap" style="padding-top: 10px; padding-bottom: 10px; display: flex; justify-content: center; font-size: 12px; letter-spacing: .02em; text-align: center">
+<span>Free shipping over ₹XXX · <a href="Shop.dc.html#subscribe" style="color: #8A5200; font-weight: 600">Subscribe and save XX%</a></span>
+</div>
+</div>
+
+<!-- Header -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(15,12,10,.94); border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-wrap" style="height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; align-items: center; gap: 4px">
+<button class="zs-menu" type="button" aria-label="Open menu" style="width: 44px; height: 44px; margin-left: -10px; align-items: center; justify-content: center; background: none; border: 0; color: #F2EADF; padding: 0; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"></path></svg></button>
+<a href="Main.dc.html" aria-label="The ZZZ Shot home" style="display: flex; align-items: center"><img src="/_blob/66837c7cfcf2404fe34a7b60412475a6" alt="The ZZZ Shot" style="height: 42px; width: auto; display: block"></a>
+</div>
+<nav class="zs-navl" aria-label="Main" style="gap: 32px; font-size: 14px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase">
+<a href="Shop.dc.html" style="text-decoration: none; color: #E3A21A">Shop</a>
+<a href="#recipes" style="text-decoration: none">Recipes</a>
+<a href="#our-story" style="text-decoration: none">Our Story</a>
+</nav>
+<div style="display: flex; align-items: center; margin-right: -8px">
+<a href="#account" aria-label="Account" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+<a href="Cart.dc.html" aria-label="Cart, 0 items" style="height: 44px; padding: 0 8px; display: flex; align-items: center; gap: 6px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span class="zs-d" style="font-weight: 800; font-size: 18px">0</span></a>
+</div>
+</div>
+</header>
+
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="zs-wrap" style="padding-top: 16px; padding-bottom: 16px; font-size: 13px; color: #8C847C; display: flex; gap: 8px">
+<a href="Shop.dc.html" style="color: #8C847C">Shop</a><span aria-hidden="true">/</span><span style="color: #F2EADF">{{p.name}}</span>
+</nav>
+
+<!-- Buy area -->
+<section aria-label="Buy" class="zs-wrap zs-gal" style="padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-start">
+
+<!-- Gallery -->
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{hasImgs}}" hint-placeholder-val="{{ true }}">
+<div style="aspect-ratio: 4 / 5; max-height: 760px; overflow: hidden; background: #24150F">
+<img src="{{mainImg.src}}" alt="{{mainImg.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</div>
+<div class="zs-thumbs" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 0 4px">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="5">
+<button type="button" onClick="{{t.pick}}" aria-label="{{t.label}}" aria-pressed="{{t.pressed}}" style="{{t.style}}"><img src="{{t.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{noImgs}}" hint-placeholder-val="{{ false }}">
+<div style="aspect-ratio: 4 / 5; max-height: 760px; border: 1px dashed rgba(242,234,223,.3); display: flex; align-items: center; justify-content: center; color: #8C847C; font-size: 12px; letter-spacing: .1em; text-transform: uppercase">[{{p.name}} photos]</div>
+</sc-if>
+</div>
+
+<!-- Buy box -->
+<div class="zs-cream" style="flex: 1 1 400px; min-width: 0; align-self: flex-start; position: sticky; top: 84px; background: #F2EADF; color: #1A120D; padding: 28px 24px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6B6159">60 ml · {{p.caff}} mg caffeine</div>
+<h1 class="zs-d zs-h1" style="margin: 0; font-weight: 900; text-transform: uppercase">{{p.name}}</h1>
+<div style="font-size: 15px; color: #6B6159">{{p.line}}</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px">
+<span class="zs-d" style="font-weight: 800; font-size: 40px; line-height: 1">₹XXX</span>
+<sc-if value="{{isSub}}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; color: #6B6159; text-decoration: line-through">₹XXX</span><span style="font-size: 13px; font-weight: 700; color: #8A5200; letter-spacing: .06em; text-transform: uppercase">Save XX%</span></sc-if>
+<span style="flex-basis: 100%; font-size: 13px; color: #6B6159">₹XX a bottle · [Tax note]</span>
+</div>
+
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">Pack</legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{packs}}" as="k" hint-placeholder-count="3">
+<button type="button" onClick="{{k.pick}}" aria-pressed="{{k.pressed}}" style="{{k.style}}">
+<span class="zs-d" style="font-weight: 900; font-size: 30px; line-height: 1">{{k.n}}</span>
+<span style="font-size: 11px; letter-spacing: .06em; text-transform: uppercase">{{k.unit}}</span>
+</button>
+</sc-for>
+</div>
+</fieldset>
+
+<sc-if value="{{p.available}}" hint-placeholder-val="{{ true }}">
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">How to buy</legend>
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<button type="button" onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" style="{{m.style}}">
+<span style="width: 18px; height: 18px; flex: 0 0 18px; border-radius: 50%; border: 2px solid #1A120D; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="{{m.dot}}"></span></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px; text-align: left">
+<span style="font-weight: 700; font-size: 15px">{{m.title}}</span>
+<span style="font-size: 13px; color: #6B6159">{{m.sub}}</span>
+</span>
+<span class="zs-d" style="font-weight: 800; font-size: 22px">₹XXX</span>
+</button>
+</sc-for>
+<sc-if value="{{isSub}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 4px">
+<div style="font-size: 13px; font-weight: 600">Deliver every</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{freqs}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="{{f.style}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</fieldset>
+
+<div style="display: flex; gap: 10px">
+<div role="group" aria-label="Quantity" style="display: flex; align-items: center; border: 1px solid rgba(26,18,13,.3); border-radius: 2px; height: 54px">
+<button type="button" onClick="{{dec}}" aria-label="Decrease quantity" style="width: 44px; height: 52px; background: none; border: 0; font: inherit; font-size: 20px; color: #1A120D; cursor: pointer">−</button>
+<span class="zs-d" aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 800; font-size: 22px">{{qty}}</span>
+<button type="button" onClick="{{inc}}" aria-label="Increase quantity" style="width: 44px; height: 52px; background: none; border: 0; font: inherit; font-size: 20px; color: #1A120D; cursor: pointer">+</button>
+</div>
+<a class="zs-btn" href="Cart.dc.html" style="flex: 1; height: 54px; display: flex; align-items: center; justify-content: center; background: #E3A21A; color: #0F0C0A; border-radius: 2px; font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none">{{addLabel}}</a>
+</div>
+</sc-if>
+
+<sc-if value="{{notAvailable}}" hint-placeholder-val="{{ false }}">
+<form aria-label="Notify me" style="display: flex; flex-direction: column; gap: 8px">
+<label for="pdp-notify" style="font-size: 14px; font-weight: 600">Coming in [MONTH]. Get an email the day it is out.</label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<input id="pdp-notify" type="email" placeholder="Email" style="flex: 1 1 180px; min-width: 0; height: 54px; padding: 0 14px; background: #FBF6EE; border: 1px solid rgba(26,18,13,.3); border-radius: 2px; color: #1A120D; font: inherit; font-size: 16px">
+<button class="zs-btn" type="button" style="height: 54px; padding: 0 22px; background: #E3A21A; color: #0F0C0A; border: 0; border-radius: 2px; font: inherit; font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer">Notify me</button>
+</div>
+</form>
+</sc-if>
+
+<p style="margin: -4px 0 0; font-size: 12px; line-height: 1.5; color: #4F463F; border-left: 3px solid #8A5200; padding-left: 10px">Not recommended for children, pregnant or lactating women or persons sensitive to caffeine. Do not consume more than 2 bottles in a day.</p>
+
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid rgba(26,18,13,.16); font-size: 14px">
+<li style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(26,18,13,.16)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex: 0 0 18px; margin-top: 2px"><path d="M12 2v20M5 6l14 12M19 6L5 18"></path></svg><span><b>Keep refrigerated.</b> Put it in the fridge as soon as it arrives.</span></li>
+<li style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(26,18,13,.16)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex: 0 0 18px; margin-top: 2px"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17" cy="18" r="1.6"></circle></svg><span>[Delivery estimate, e.g. X–X days to your pincode]</span></li>
+</ul>
+</div>
+</section>
+
+<!-- Zero strip -->
+<section aria-label="Claims" style="border-top: 1px solid rgba(242,234,223,.12); border-bottom: 1px solid rgba(242,234,223,.12)">
+<ul class="zs-wrap zs-d" style="margin: 0 auto; padding-top: 18px; padding-bottom: 18px; list-style: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; font-weight: 800; font-size: 22px; letter-spacing: .04em; text-transform: uppercase">
+<sc-for list="{{p.claims}}" as="c" hint-placeholder-count="4">
+<li><span style="display: inline-block; color: #E3A21A; transform: skewX(-14deg)">{{c.z}}</span>{{c.rest}}</li>
+</sc-for>
+</ul>
+</section>
+
+<!-- 01 What is in it -->
+<section aria-labelledby="pdp-in">
+<div class="zs-wrap zs-pad" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid rgba(242,234,223,.12); padding-bottom: 14px">
+<span class="zs-d" style="font-weight: 800; font-size: 22px; color: #E3A21A">01</span>
+<h2 id="pdp-in" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8C847C">What is in it</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-start">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column">
+<sc-for list="{{p.ingr}}" as="g" hint-placeholder-count="2">
+<div class="zs-slab" style="display: flex; align-items: baseline; gap: 16px">
+<span class="zs-d" style="font-weight: 700; font-size: 18px; color: #6B6159; width: 20px">{{g.n}}</span>
+<span class="zs-d zs-mega" style="font-weight: 900; text-transform: uppercase">{{g.name}}</span>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{p.hasBlend}}" hint-placeholder-val="{{ true }}">
+<div role="img" aria-label="Blend: 70 percent Arabica from Chikmagalur, 30 percent Robusta from Coorg" style="display: flex; height: 56px; gap: 6px">
+<div style="flex: 70 1 0; min-width: 0; background: #F2EADF; color: #0F0C0A; display: flex; align-items: center; padding: 0 16px; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%)"><span class="zs-d" style="font-weight: 900; font-size: 28px">70%</span></div>
+<div style="flex: 30 1 0; min-width: 0; background: #E3A21A; color: #0F0C0A; display: flex; align-items: center; padding: 0 12px 0 22px; margin-left: -12px; clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%)"><span class="zs-d" style="font-weight: 900; font-size: 28px">30%</span></div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; font-size: 15px">
+<dt style="color: #8C847C">Arabica</dt><dd style="margin: 0">70%, from Chikmagalur</dd>
+<dt style="color: #8C847C">Robusta</dt><dd style="margin: 0">30%, from Coorg</dd>
+<dt style="color: #8C847C">Roast</dt><dd style="margin: 0">Medium-dark</dd>
+<dt style="color: #8C847C">Brew</dt><dd style="margin: 0">Steeped cold for 18 to 20 hours</dd>
+</dl>
+</sc-if>
+<sc-if value="{{p.noBlend}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #8C847C">[Lite blend, roast and brew details]</p>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 02 Nutrition -->
+<section aria-labelledby="pdp-nut" style="background: #24150F">
+<div class="zs-wrap zs-pad" style="display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 16px">
+<span class="zs-d" style="font-weight: 800; font-size: 22px; color: #E3A21A">02</span>
+<h2 id="pdp-nut" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #A39A90">Nutrition</h2>
+</div>
+<p class="zs-d zs-h2" style="margin: 0; font-weight: 900; text-transform: uppercase">Same panel as the bottle.</p>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; border: 1px solid rgba(242,234,223,.3); padding: 16px 18px">
+<div style="text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid rgba(242,234,223,.3)">Nutritional information</div>
+<div style="text-align: center; font-size: 12px; color: #A39A90; padding: 6px 0 8px">Serving size: 60 ml | Servings per pack: 1</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 320px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums">
+<thead>
+<tr style="font-size: 11px; color: #A39A90; text-align: right">
+<th scope="col" style="text-align: left; font-weight: 500; padding: 8px 0"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Nutrient</span></th>
+<th scope="col" style="font-weight: 500; padding: 8px 6px">Per 100 ml</th>
+<th scope="col" style="font-weight: 500; padding: 8px 6px">Per serve (60 ml)</th>
+<th scope="col" style="font-weight: 500; padding: 8px 0 8px 6px">% RDA* per serve</th>
+</tr>
+</thead>
+<tbody style="text-align: right">
+<sc-for list="{{p.nut}}" as="r" hint-placeholder-count="7">
+<tr style="border-top: 1px solid rgba(242,234,223,.14)">
+<th scope="row" style="text-align: left; font-weight: 500; padding: 9px 0; padding-left: {{r.indent}}">{{r.k}}</th>
+<td style="padding: 9px 6px">{{r.a}}</td>
+<td style="padding: 9px 6px">{{r.b}}</td>
+<td style="padding: 9px 0 9px 6px">{{r.c}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="font-size: 11px; color: #A39A90; padding-top: 8px; border-top: 1px solid rgba(242,234,223,.14)">*% RDA is based on a 2000 kcal diet. Values are approximate averages.</div>
+</div>
+</div>
+</section>
+
+<!-- 03 How to drink -->
+<section aria-labelledby="pdp-drink">
+<div class="zs-wrap zs-pad" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid rgba(242,234,223,.12); padding-bottom: 14px">
+<span class="zs-d" style="font-weight: 800; font-size: 22px; color: #E3A21A">03</span>
+<h2 id="pdp-drink" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8C847C">How to drink it</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 0 32px">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-d" style="font-weight: 800; font-size: 28px; text-transform: uppercase; line-height: 1">Straight</div>
+<p style="margin: 0; color: #8C847C">Open it and drink it cold, straight from the fridge.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-d" style="font-weight: 800; font-size: 28px; text-transform: uppercase; line-height: 1">With milk</div>
+<p style="margin: 0; color: #8C847C">Ice, 150 ml cold milk, then the shot. A pinch of cinnamon if you like.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-d" style="font-weight: 800; font-size: 28px; text-transform: uppercase; line-height: 1">With water</div>
+<p style="margin: 0; color: #8C847C">Ice, the shot and 120 ml cold water. Stir.</p>
+</div>
+</div>
+<a href="#recipes" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none">All 7 recipes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</section>
+
+<!-- 04 Questions -->
+<section aria-labelledby="pdp-faq" style="border-top: 1px solid rgba(242,234,223,.12)">
+<div class="zs-wrap zs-pad" style="display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 16px">
+<span class="zs-d" style="font-weight: 800; font-size: 22px; color: #E3A21A">04</span>
+<h2 id="pdp-faq" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8C847C">Questions</h2>
+</div>
+<p class="zs-d zs-h2" style="margin: 0; font-weight: 900; text-transform: uppercase">Before you buy.</p>
+<a href="#faq" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; font-size: 14px">See all questions</a>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid rgba(242,234,223,.14)">
+<sc-for list="{{faqs}}" as="q" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid rgba(242,234,223,.14)">
+<h3 style="margin: 0">
+<button type="button" onClick="{{q.toggle}}" aria-expanded="{{q.expanded}}" style="width: 100%; min-height: 60px; padding: 14px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: none; border: 0; color: #F2EADF; font: inherit; font-size: 17px; font-weight: 600; text-align: left; cursor: pointer">{{q.q}}<span class="zs-d" aria-hidden="true" style="font-size: 26px; font-weight: 700; color: #E3A21A">{{q.sign}}</span></button>
+</h3>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 0 0 18px; max-width: 560px; color: #C9C0B5">{{q.a}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer style="background: #0F0C0A; border-top: 1px solid rgba(242,234,223,.12)">
+<div class="zs-wrap" style="padding-top: 40px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 28px">
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 14px">
+<a href="#faq" style="min-height: 36px; display: inline-flex; align-items: center; text-decoration: none">FAQ</a>
+<a href="#contact" style="min-height: 36px; display: inline-flex; align-items: center; text-decoration: none">Contact</a>
+<a href="#shipping" style="min-height: 36px; display: inline-flex; align-items: center; text-decoration: none">Shipping</a>
+<a href="#returns" style="min-height: 36px; display: inline-flex; align-items: center; text-decoration: none">Returns and refunds</a>
+<a href="#terms" style="min-height: 36px; display: inline-flex; align-items: center; text-decoration: none">Terms</a>
+<a href="#privacy" style="min-height: 36px; display: inline-flex; align-items: center; text-decoration: none">Privacy</a>
+<a href="#grievance" style="min-height: 36px; display: inline-flex; align-items: center; text-decoration: none">Grievance officer</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; border-top: 1px solid rgba(242,234,223,.12); padding-top: 18px; font-size: 12px; color: #8C847C">
+<span>© 2026 The ZZZ Shot. Made in India.</span>
+<span>FSSAI Lic. No. [XXXXXXXXXXXXXX] · GSTIN 27JCMPK7334A1ZH</span>
+</div>
+</div>
+</footer>
+
+<!-- Phone: sticky add bar -->
+<div class="zs-show-m" style="position: sticky; bottom: 0; z-index: 20; background: #0F0C0A; border-top: 1px solid rgba(242,234,223,.18); padding: 10px 16px; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; line-height: 1.2">
+<span class="zs-d" style="font-weight: 800; font-size: 24px">₹XXX</span>
+<span style="font-size: 12px; color: #8C847C">{{barLabel}}</span>
+</div>
+<a class="zs-btn" href="{{barHref}}" style="height: 48px; padding: 0 22px; display: flex; align-items: center; background: #E3A21A; color: #0F0C0A; border-radius: 2px; font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none">{{barCta}}</a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"product":{"editor":"enum","options":["cold-brew","lite"],"default":"cold-brew"},"$preview":{"width":1280,"height":4800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const key = this.props.product ?? 'cold-brew';
+    const sub = '22px';
+    const products = {
+      'cold-brew': {
+        name: 'Cold Brew', caff: '140', line: 'Water, coffee. Unsweetened.', available: true, hasBlend: true,
+        imgs: [
+          { src: '/_blob/64aa896f4d1c5bacb541ca1002a7588b', alt: 'One ZZZ Shot Cold Brew bottle, 60 ml' },
+          { src: '/_blob/3a1042bf6be3f1fb2ed762e0d34e8ac9', alt: 'A chilled bottle covered in condensation' },
+          { src: '/_blob/13b9e7d1baa834f47a22ca3bd90a4c45', alt: 'Pack of three bottles' },
+          { src: '/_blob/2ef1b5169e9b2eb8125a5772ce36283a', alt: 'Pack of six bottles' },
+          { src: '/_blob/07684ab545001cadba49c89374e8ca8b', alt: 'The bottle at an indoor running track' }
+        ],
+        ingr: [{ n: '1', name: 'Water' }, { n: '2', name: 'Coffee' }],
+        claims: [{ z: 'Z', rest: 'ero sugar' }, { z: 'Z', rest: 'ero preservatives' }, { z: 'Z', rest: 'ero dairy' }, { z: '', rest: 'Vegan' }],
+        nut: [
+          { k: 'Energy (kcal)', a: '15.6', b: '9.3', c: '0.5%', indent: '0' },
+          { k: 'Protein (g)', a: '0.8', b: '0.5', c: '–', indent: '0' },
+          { k: 'Carbohydrate (g)', a: '3.2', b: '1.9', c: '–', indent: '0' },
+          { k: 'of which Total Sugars (g)', a: '<0.1', b: '<0.1', c: '–', indent: sub },
+          { k: 'of which Added Sugars (g)', a: '0', b: '0', c: '0%', indent: sub },
+          { k: 'Total Fat (g)', a: '<0.1', b: '<0.1', c: '<0.1%', indent: '0' },
+          { k: 'Sodium (mg)', a: '[__]', b: '[__]', c: '[__]%', indent: '0' }
+        ]
+      },
+      'lite': {
+        name: 'Cold Brew Lite', caff: '80', line: 'Sweetened with monk fruit.', available: false, hasBlend: false,
+        imgs: [],
+        ingr: [{ n: '', name: '[Ingredients]' }],
+        claims: [{ z: '', rest: '80 mg caffeine' }, { z: '', rest: 'Monk fruit' }, { z: '', rest: '[Claim]' }, { z: '', rest: '[Claim]' }],
+        nut: [
+          { k: 'Energy (kcal)', a: '[__]', b: '[__]', c: '[__]', indent: '0' },
+          { k: 'Carbohydrate (g)', a: '[__]', b: '[__]', c: '–', indent: '0' },
+          { k: 'of which Added Sugars (g)', a: '[__]', b: '[__]', c: '[__]', indent: sub }
+        ]
+      }
+    };
+    const p = products[key] || products['cold-brew'];
+    p.noBlend = !p.hasBlend;
+    const img = Math.min(s.img || 0, Math.max(p.imgs.length - 1, 0));
+    const pack = s.pack || 3;
+    const mode = s.mode || 'sub';
+    const freq = s.freq || 0;
+    const qty = s.qty || 1;
+    const faqOpen = s.faq === undefined ? 0 : s.faq;
+    const dark = '#1A120D';
+
+    const thumbBase = 'flex: 0 0 72px; width: 72px; height: 88px; padding: 0; background: #24150F; cursor: pointer; overflow: hidden; border-radius: 0; ';
+    const packBase = 'height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 2px; font: inherit; cursor: pointer; ';
+    const modeBase = 'width: 100%; min-height: 64px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; border-radius: 2px; font: inherit; color: #1A120D; cursor: pointer; ';
+    const chipBase = 'min-height: 44px; padding: 0 16px; border-radius: 2px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ';
+
+    const packs = [{ n: 1, unit: 'Bottle', label: '1 bottle' }, { n: 3, unit: 'Pack', label: 'pack of 3' }, { n: 6, unit: 'Pack', label: 'pack of 6' }];
+    const curPack = packs.find((k) => k.n === pack) || packs[1];
+    const freqs = ['X weeks', 'Y weeks', 'Z weeks'];
+
+    return {
+      p: p,
+      hasImgs: p.imgs.length > 0,
+      noImgs: p.imgs.length === 0,
+      mainImg: p.imgs[img] || { src: '', alt: '' },
+      thumbs: p.imgs.map((im, i) => ({
+        src: im.src,
+        label: 'Show photo ' + (i + 1) + ': ' + im.alt,
+        pressed: i === img ? 'true' : 'false',
+        style: thumbBase + (i === img ? 'border: 2px solid #E3A21A;' : 'border: 2px solid transparent; opacity: .7;'),
+        pick: () => this.setState({ img: i })
+      })),
+      packs: packs.map((k) => ({
+        n: k.n, unit: k.unit,
+        pressed: k.n === pack ? 'true' : 'false',
+        style: packBase + (k.n === pack ? 'background: #1A120D; color: #F2EADF; border: 1px solid #1A120D;' : 'background: transparent; color: #1A120D; border: 1px solid rgba(26,18,13,.3);'),
+        pick: () => this.setState({ pack: k.n })
+      })),
+      isSub: p.available && mode === 'sub',
+      notAvailable: !p.available,
+      modes: [
+        { id: 'sub', title: 'Subscribe and save XX%', sub: 'Pause, skip or cancel any time.' },
+        { id: 'once', title: 'One-time purchase', sub: 'Buy once, no schedule.' }
+      ].map((m) => ({
+        title: m.title, sub: m.sub,
+        pressed: m.id === mode ? 'true' : 'false',
+        style: modeBase + (m.id === mode ? 'background: #FBF6EE; border: 2px solid #1A120D;' : 'background: transparent; border: 1px solid rgba(26,18,13,.3);'),
+        dot: m.id === mode ? 'width: 8px; height: 8px; border-radius: 50%; background: ' + dark + ';' : 'display: none;',
+        pick: () => this.setState({ mode: m.id })
+      })),
+      freqs: freqs.map((f, i) => ({
+        label: f,
+        pressed: i === freq ? 'true' : 'false',
+        style: chipBase + (i === freq ? 'background: #1A120D; color: #F2EADF; border: 1px solid #1A120D;' : 'background: transparent; color: #1A120D; border: 1px solid rgba(26,18,13,.3);'),
+        pick: () => this.setState({ freq: i })
+      })),
+      qty: qty,
+      dec: () => this.setState({ qty: Math.max(1, qty - 1) }),
+      inc: () => this.setState({ qty: Math.min(10, qty + 1) }),
+      addLabel: mode === 'sub' ? 'Subscribe · ' + curPack.label : 'Add ' + curPack.label + ' to cart',
+      barLabel: p.available ? curPack.label + (mode === 'sub' ? ' · every ' + freqs[freq] : ' · one-time') : 'Coming in [MONTH]',
+      barCta: p.available ? 'Add to cart' : 'Notify me',
+      barHref: p.available ? 'Cart.dc.html' : '#pdp-notify',
+      faqs: [
+        { q: 'How much caffeine is in one bottle?', a: p.caff + ' mg, in one 60 ml bottle.' },
+        { q: 'Can I mix it with milk or water?', a: 'Yes. Drink it straight, or mix it with milk or water. How much you add depends on how strong you like it.' },
+        { q: 'Does it need to be refrigerated?', a: 'Yes. Keep it in the fridge, and put it there as soon as your order arrives.' },
+        { q: 'How many can I have in a day?', a: 'No more than 2 bottles in a day. It is not recommended for children, pregnant or lactating women or persons sensitive to caffeine.' },
+        { q: 'How long does it last?', a: '[Shelf life unopened, and how long it keeps once opened.]' }
+      ].map((f, i) => ({
+        q: f.q, a: f.a,
+        open: i === faqOpen,
+        expanded: i === faqOpen ? 'true' : 'false',
+        sign: i === faqOpen ? '−' : '+',
+        toggle: () => this.setState({ faq: i === faqOpen ? -1 : i })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

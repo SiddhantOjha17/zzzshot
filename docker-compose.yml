@@ -1,0 +1,25 @@
+# Local development database only. Production uses a managed Postgres
+# (Neon, Supabase, ...): set DATABASE_URL and run `pnpm db:migrate`.
+name: zzzshot
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: zzz
+      POSTGRES_PASSWORD: zzz
+      POSTGRES_DB: zzz
+    ports:
+      # 5433 on the host so it never clashes with another Postgres on 5432.
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U zzz -d zzz']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The ZZZ Shot · Shop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,600..900&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F0C0A}
+a{color:#F2EADF}a:hover{color:#E3A21A}
+.zs-d{font-family:'Big Shoulders','Arial Narrow',sans-serif}
+.zs-wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px;box-sizing:border-box}
+.zs-pad{padding-top:64px;padding-bottom:64px}
+.zs-navl{display:flex}.zs-menu{display:none}
+.zs-lanes{background-image:repeating-linear-gradient(102deg,transparent 0 143px,rgba(242,234,223,.07) 143px 144px)}
+.zs-btn:hover{background:#F2B53A !important;color:#0F0C0A !important}
+.zs-ghost:hover{border-color:#F2EADF !important}
+.zs-cream a{color:#1A120D}.zs-cream a:hover{color:#8A5200}
+input::placeholder{color:#8C847C}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #E3A21A;outline-offset:3px}
+.zs-cream a:focus-visible{outline-color:#8A5200}
+.zs-h1{font-size:clamp(56px,8vw,112px);line-height:.88}
+.zs-h2{font-size:clamp(40px,5vw,64px);line-height:.95}
+.zs-ph{font-size:48px}
+@media (max-width:760px){
+.zs-navl{display:none}.zs-menu{display:inline-flex}
+.zs-wrap{padding-left:16px;padding-right:16px}
+.zs-pad{padding-top:44px;padding-bottom:44px}
+.zs-h1{font-size:48px}
+.zs-h2{font-size:34px}
+.zs-ph{font-size:38px}
+}
+</style>
+</helmet>
+<div style="background: #0F0C0A; color: #F2EADF; font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; overflow-x: hidden">
+
+<!-- Announcement -->
+<div style="background: #F2EADF; color: #1A120D">
+<div class="zs-wrap" style="padding-top: 10px; padding-bottom: 10px; display: flex; justify-content: center; font-size: 12px; letter-spacing: .02em; text-align: center">
+<span>Free shipping over ₹XXX · <a href="#subscribe" style="color: #8A5200; font-weight: 600">Subscribe and save XX%</a></span>
+</div>
+</div>
+
+<!-- Header -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(15,12,10,.94); border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-wrap" style="height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; align-items: center; gap: 4px">
+<button class="zs-menu" type="button" aria-label="Open menu" style="width: 44px; height: 44px; margin-left: -10px; align-items: center; justify-content: center; background: none; border: 0; color: #F2EADF; padding: 0; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"></path></svg></button>
+<a href="Main.dc.html" aria-label="The ZZZ Shot home" style="display: flex; align-items: center"><img src="/_blob/66837c7cfcf2404fe34a7b60412475a6" alt="The ZZZ Shot" style="height: 42px; width: auto; display: block"></a>
+</div>
+<nav class="zs-navl" aria-label="Main" style="gap: 32px; font-size: 14px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase">
+<a href="Shop.dc.html" aria-current="page" style="text-decoration: none; color: #E3A21A">Shop</a>
+<a href="#recipes" style="text-decoration: none">Recipes</a>
+<a href="#our-story" style="text-decoration: none">Our Story</a>
+</nav>
+<div style="display: flex; align-items: center; margin-right: -8px">
+<a href="#account" aria-label="Account" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+<a href="Cart.dc.html" aria-label="Cart, 0 items" style="height: 44px; padding: 0 8px; display: flex; align-items: center; gap: 6px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span class="zs-d" style="font-weight: 800; font-size: 18px">0</span></a>
+</div>
+</div>
+</header>
+
+<!-- Page head -->
+<section class="zs-lanes" style="border-bottom: 1px solid rgba(242,234,223,.12)">
+<div class="zs-wrap" style="padding-top: 48px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8C847C"><span style="display: inline-block; width: 24px; height: 3px; background: #E3A21A; transform: skewX(-24deg)"></span>Shop · {{count}} products</div>
+<h1 class="zs-d zs-h1" style="margin: 0; font-weight: 900; text-transform: uppercase">Cold brew shots</h1>
+</div>
+<p style="margin: 0; max-width: 400px">60 ml bottles, made with beans from Chikmagalur and Coorg. Buy once, or subscribe and we deliver on your schedule.</p>
+</div>
+</section>
+
+<!-- Product grid -->
+<section aria-label="Products">
+<div class="zs-wrap zs-pad" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px">
+
+<!-- Cold Brew -->
+<article style="display: flex; flex-direction: column; background: #F2EADF; color: #1A120D" class="zs-cream">
+<a href="Product.dc.html" style="display: block; position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: #0F0C0A">
+<img src="/_blob/13b9e7d1baa834f47a22ca3bd90a4c45" alt="Three ZZZ Shot Cold Brew bottles" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; top: 12px; left: 12px; background: #E3A21A; color: #0F0C0A; padding: 4px 10px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">Subscribe · save XX%</span>
+</a>
+<div style="padding: 22px 20px; display: flex; flex-direction: column; gap: 16px; flex: 1">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6B6159">60 ml · 140 mg caffeine</div>
+<h2 class="zs-d zs-ph" style="margin: 0; font-weight: 900; line-height: .95; text-transform: uppercase"><a href="Product.dc.html" style="text-decoration: none">Cold Brew</a></h2>
+<div style="font-size: 15px; color: #6B6159">Water, coffee. Unsweetened.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="border: 1px solid rgba(26,18,13,.25); padding: 4px 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase">1 bottle</span>
+<span style="border: 1px solid rgba(26,18,13,.25); padding: 4px 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase">Pack of 3</span>
+<span style="border: 1px solid rgba(26,18,13,.25); padding: 4px 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase">Pack of 6</span>
+</div>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(26,18,13,.16); padding-top: 16px">
+<div style="font-size: 14px; color: #6B6159">From <span class="zs-d" style="font-size: 32px; font-weight: 800; color: #1A120D">₹XXX</span></div>
+<a class="zs-btn" href="Product.dc.html" style="height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 22px; background: #E3A21A; color: #0F0C0A; border-radius: 2px; font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none">Choose pack <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</article>
+
+<!-- Lite -->
+<article style="display: flex; flex-direction: column; border: 1px dashed rgba(242,234,223,.3)">
+<div style="aspect-ratio: 5 / 4; display: flex; align-items: center; justify-content: center; border-bottom: 1px dashed rgba(242,234,223,.3); color: #8C847C; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-align: center; padding: 16px">[Lite bottle photo]</div>
+<div style="padding: 22px 20px; display: flex; flex-direction: column; gap: 16px; flex: 1">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #E3A21A">Coming in [MONTH]</div>
+<h2 class="zs-d zs-ph" style="margin: 0; font-weight: 900; line-height: .95; text-transform: uppercase">Cold Brew Lite</h2>
+<div style="font-size: 15px; color: #8C847C">60 ml · 80 mg caffeine · Sweetened with monk fruit</div>
+</div>
+<form aria-label="Notify me about Lite" style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(242,234,223,.12); padding-top: 16px">
+<label for="lite-email" style="font-size: 14px">Get an email the day it is out.</label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<input id="lite-email" type="email" placeholder="Email" style="flex: 1 1 180px; min-width: 0; height: 48px; padding: 0 14px; background: #24150F; border: 1px solid rgba(242,234,223,.18); border-radius: 2px; color: #F2EADF; font: inherit; font-size: 16px">
+<button class="zs-ghost" type="button" style="height: 48px; padding: 0 20px; background: transparent; color: #F2EADF; border: 1px solid rgba(242,234,223,.35); border-radius: 2px; font: inherit; font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer">Notify me</button>
+</div>
+</form>
+</div>
+</article>
+
+</div>
+</section>
+
+<!-- Compare -->
+<section aria-label="Compare" style="border-top: 1px solid rgba(242,234,223,.12)">
+<div class="zs-wrap zs-pad" style="display: flex; flex-direction: column; gap: 24px">
+<h2 class="zs-d zs-h2" style="margin: 0; font-weight: 900; text-transform: uppercase">Which one?</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 340px; border-collapse: collapse; font-size: 15px">
+<thead>
+<tr>
+<th scope="col" style="text-align: left; padding: 12px 12px 12px 0; width: 32%"></th>
+<th scope="col" class="zs-d" style="text-align: left; padding: 12px; font-size: 24px; font-weight: 800; text-transform: uppercase">Cold Brew</th>
+<th scope="col" class="zs-d" style="text-align: left; padding: 12px 0 12px 12px; font-size: 24px; font-weight: 800; text-transform: uppercase; color: #8C847C">Lite <span style="font-family: 'Instrument Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .12em">SOON</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{compare}}" as="r" hint-placeholder-count="5">
+<tr style="border-top: 1px solid rgba(242,234,223,.12)">
+<th scope="row" style="text-align: left; padding: 14px 12px 14px 0; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8C847C">{{r.k}}</th>
+<td style="padding: 14px 12px">{{r.a}}</td>
+<td style="padding: 14px 0 14px 12px">{{r.b}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- Subscribe -->
+<section id="subscribe" style="background: #24150F">
+<div class="zs-wrap zs-pad" style="display: flex; flex-wrap: wrap; gap: 28px 64px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #A39A90">Subscriptions</div>
+<h2 class="zs-d zs-h2" style="margin: 0; font-weight: 900; text-transform: uppercase">Never run out of the fridge.</h2>
+<p style="margin: 0; color: #F2EADF; max-width: 420px">Save XX% on every delivery. Choose a pack on the product page, then pick Subscribe.</p>
+</div>
+<ol style="flex: 1 1 460px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid rgba(242,234,223,.14)"><span class="zs-d" style="font-weight: 800; font-size: 22px; color: #E3A21A">01</span><span>Pick a pack of 1, 3 or 6, and how often: every X, Y or Z weeks.</span></li>
+<li style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid rgba(242,234,223,.14)"><span class="zs-d" style="font-weight: 800; font-size: 22px; color: #E3A21A">02</span><span>We deliver on that schedule, at the subscriber price.</span></li>
+<li style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid rgba(242,234,223,.14); border-bottom: 1px solid rgba(242,234,223,.14)"><span class="zs-d" style="font-weight: 800; font-size: 22px; color: #E3A21A">03</span><span>Pause, skip a delivery or cancel from your account, any time.</span></li>
+</ol>
+</div>
+</section>
+
+<!-- Keep refrigerated -->
+<section aria-label="Storage" style="background: #E3A21A; color: #0F0C0A">
+<div class="zs-wrap" style="padding-top: 16px; padding-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 32px">
+<div class="zs-d" style="font-weight: 900; font-size: 26px; letter-spacing: .06em; text-transform: uppercase; transform: skewX(-12deg); transform-origin: left">Keep refrigerated</div>
+<p style="margin: 0; font-size: 14px; font-weight: 500; max-width: 620px">Nothing in the bottle keeps it fresh except the cold. Put it in the fridge as soon as it arrives.</p>
+</div>
+</section>
+
+<!-- Footer -->
+<footer style="background: #0F0C0A">
+<div class="zs-wrap" style="padding-top: 48px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px; justify-content: space-between">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 12px">
+<img src="/_blob/66837c7cfcf2404fe34a7b60412475a6" alt="The ZZZ Shot" style="width: 84px; height: auto">
+<div style="font-size: 14px; color: #8C847C">Cold brew coffee shots, made in India.</div>
+<a href="https://www.instagram.com/thezzzshot" aria-label="The ZZZ Shot on Instagram" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a>
+</div>
+<nav aria-label="Footer" style="flex: 3 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 24px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8C847C; margin-bottom: 6px">Shop</div>
+<a href="Product.dc.html" style="min-height: 34px; text-decoration: none">Cold Brew</a>
+<a href="Shop.dc.html" style="min-height: 34px; text-decoration: none">Cold Brew Lite (soon)</a>
+<a href="#subscribe" style="min-height: 34px; text-decoration: none">Subscriptions</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8C847C; margin-bottom: 6px">About</div>
+<a href="#our-story" style="min-height: 34px; text-decoration: none">Our Story</a>
+<a href="#recipes" style="min-height: 34px; text-decoration: none">Recipes</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8C847C; margin-bottom: 6px">Help</div>
+<a href="#faq" style="min-height: 34px; text-decoration: none">FAQ</a>
+<a href="#contact" style="min-height: 34px; text-decoration: none">Contact</a>
+<a href="tel:+917738097899" style="min-height: 34px; text-decoration: none">+91 77380 97899</a>
+<a href="mailto:thezzzshot@gmail.com" style="min-height: 34px; text-decoration: none">thezzzshot@gmail.com</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8C847C; margin-bottom: 6px">Policies</div>
+<a href="#shipping" style="min-height: 34px; text-decoration: none">Shipping</a>
+<a href="#returns" style="min-height: 34px; text-decoration: none">Returns and refunds</a>
+<a href="#terms" style="min-height: 34px; text-decoration: none">Terms</a>
+<a href="#privacy" style="min-height: 34px; text-decoration: none">Privacy</a>
+<a href="#grievance" style="min-height: 34px; text-decoration: none">Grievance officer</a>
+</div>
+</nav>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; border-top: 1px solid rgba(242,234,223,.12); padding-top: 18px; font-size: 12px; color: #8C847C">
+<span>© 2026 The ZZZ Shot. Made in India.</span>
+<span>FSSAI Lic. No. [XXXXXXXXXXXXXX] · GSTIN 27JCMPK7334A1ZH</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      count: 2,
+      compare: [
+        { k: 'Caffeine', a: '140 mg', b: '80 mg' },
+        { k: 'Sweetener', a: 'None', b: 'Monk fruit' },
+        { k: 'Ingredients', a: 'Water, coffee', b: '[Lite ingredients]' },
+        { k: 'Bottle', a: '60 ml', b: '60 ml' },
+        { k: 'Price', a: 'From ₹XXX', b: '[₹XXX]' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+/* Design tokens from docs/brief.md section 3. Dark theme only. */
+@theme {
+  --color-bg: #0f0c0a;
+  --color-surface: #24150f;
+  --color-cream: #f2eadf;
+  --color-cream-raised: #fbf6ee;
+  --color-amber: #e3a21a;
+  --color-amber-hover: #f2b53a;
+  --color-muted: #8c847c;
+  --color-muted-on-surface: #a39a90;
+  --color-ink: #1a120d;
+  --color-muted-on-cream: #6b6159;
+  --color-amber-on-cream: #8a5200;
+  --color-line: rgb(242 234 223 / 0.12);
+  --color-line-on-cream: rgb(26 18 13 / 0.16);
+
+  --font-display: var(--font-big-shoulders), 'Arial Narrow', sans-serif;
+  --font-sans: var(--font-instrument-sans), 'Helvetica Neue', Arial, sans-serif;
+
+  /* The design's phone breakpoint is <= 760px, so "md" starts at 761px. */
+  --breakpoint-md: 761px;
+  --container-site: 1240px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+}
+
+/* Lane lines: hero and newsletter background motif. */
+@utility lanes {
+  background-image: repeating-linear-gradient(
+    102deg,
+    transparent 0 143px,
+    rgb(242 234 223 / 0.07) 143px 144px
+  );
+}

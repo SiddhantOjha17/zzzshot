@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop · The ZZZ Shot</title>
+<meta name="description" content="Cold brew shots in 60 ml bottles. Buy once, or subscribe and we deliver on your schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,600..900&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-shop">
+
+<div class="announce">
+  <div class="wrap">Free shipping over ₹XXX · <a href="#subscribe">Subscribe and save XX%</a></div>
+</div>
+
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <div class="site-header__left">
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+      <a class="site-header__logo" href="index.html" aria-label="The ZZZ Shot home"><img src="assets/img/logo.png" alt="The ZZZ Shot" width="73" height="42"></a>
+    </div>
+    <nav class="nav" id="main-nav" aria-label="Main">
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="index.html#drink">Recipes</a>
+      <a href="index.html#story">Our Story</a>
+    </nav>
+    <div class="site-header__right">
+      <a class="icon-btn" href="#account" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <button class="cart-link" type="button" data-open-cart aria-label="Cart, 0 items"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-link__n" data-cart-count>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="page-head lanes">
+  <div class="wrap">
+    <div class="stack" style="gap:14px">
+      <div class="eyebrow eyebrow--rule">Shop · 2 products</div>
+      <h1 class="display">Cold brew shots</h1>
+    </div>
+    <p>60 ml bottles, made with beans from Chikmagalur and Coorg. Buy once, or subscribe and we deliver on your schedule.</p>
+  </div>
+</section>
+
+<section aria-label="Products">
+  <div class="wrap pad grid-2">
+    <article class="tile tile--cream cream">
+      <a class="tile__img" href="product.html">
+        <img src="assets/img/pack-3.jpg" alt="Three ZZZ Shot Cold Brew bottles">
+        <span class="tile__badge">Subscribe · save XX%</span>
+      </a>
+      <div class="tile__body">
+        <div class="stack" style="gap:4px">
+          <div class="eyebrow muted">60 ml · 140 mg caffeine</div>
+          <h2 class="tile__name"><a href="product.html">Cold Brew</a></h2>
+          <div class="muted" style="font-size:15px">Water, coffee. Unsweetened.</div>
+        </div>
+        <div class="chips"><span class="pill">1 bottle</span><span class="pill">Pack of 3</span><span class="pill">Pack of 6</span></div>
+        <div class="tile__foot">
+          <div class="tile__from">From <b>₹XXX</b></div>
+          <a class="btn btn--sm" href="product.html">Choose pack <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="tile tile--dashed">
+      <div class="tile__ph">[Lite bottle photo]</div>
+      <div class="tile__body">
+        <div class="stack" style="gap:4px">
+          <div class="eyebrow" style="color:var(--amber)">Coming in [MONTH]</div>
+          <h2 class="tile__name">Cold Brew Lite</h2>
+          <div class="muted" style="font-size:15px">60 ml · 80 mg caffeine · Sweetened with monk fruit</div>
+        </div>
+        <div class="tile__foot">
+          <form class="stack" style="gap:8px" aria-label="Notify me about Lite" data-prototype-form>
+            <label for="lite-email" style="font-size:14px">Get an email the day it is out.</label>
+            <div class="inline-form">
+              <input class="field" id="lite-email" type="email" placeholder="Email" autocomplete="email" required style="height:48px">
+              <button class="btn-ghost" type="submit">Notify me</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="compare rule-t" aria-labelledby="compare-h">
+  <div class="wrap pad">
+    <h2 class="h2" id="compare-h">Which one?</h2>
+    <div class="compare__scroll">
+      <table class="table">
+        <thead>
+          <tr><td></td><th scope="col">Cold Brew</th><th scope="col">Lite <small>SOON</small></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Caffeine</th><td>140 mg</td><td>80 mg</td></tr>
+          <tr><th scope="row">Sweetener</th><td>None</td><td>Monk fruit</td></tr>
+          <tr><th scope="row">Ingredients</th><td>Water, coffee</td><td>[Lite ingredients]</td></tr>
+          <tr><th scope="row">Bottle</th><td>60 ml</td><td>60 ml</td></tr>
+          <tr><th scope="row">Price</th><td>From ₹XXX</td><td>[₹XXX]</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="subscribe" class="subscribe" aria-labelledby="subscribe-h">
+  <div class="wrap pad">
+    <div class="subscribe__intro">
+      <div class="eyebrow" id="subscribe-h">Subscriptions</div>
+      <h2 class="h2">Never run out of the fridge.</h2>
+      <p>Save XX% on every delivery. Choose a pack on the product page, then pick Subscribe.</p>
+    </div>
+    <ol class="steps">
+      <li><b>01</b><span>Pick a pack of 1, 3 or 6, and how often: every X, Y or Z weeks.</span></li>
+      <li><b>02</b><span>We deliver on that schedule, at the subscriber price.</span></li>
+      <li><b>03</b><span>Pause, skip a delivery or cancel from your account, any time.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" aria-label="Storage">
+  <div class="wrap">
+    <div class="band__t">Keep refrigerated</div>
+    <p>Nothing in the bottle keeps it fresh except the cold. Put it in the fridge as soon as it arrives.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="assets/img/logo.png" alt="The ZZZ Shot" width="84" height="48">
+        <p>Cold brew coffee shots, made in India.</p>
+        <a class="icon-btn" style="margin-left:-10px" href="https://www.instagram.com/thezzzshot" aria-label="The ZZZ Shot on Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+      <nav class="footer__cols" aria-label="Footer">
+        <div class="footer__col"><h3>Shop</h3><a href="product.html">Cold Brew</a><a href="product.html?p=lite">Cold Brew Lite (soon)</a><a href="#subscribe">Subscriptions</a></div>
+        <div class="footer__col"><h3>About</h3><a href="index.html#story">Our Story</a><a href="index.html#drink">Recipes</a></div>
+        <div class="footer__col"><h3>Help</h3><a href="product.html#faq">FAQ</a><a href="#contact">Contact</a><a href="tel:+917738097899">+91 77380 97899</a><a href="mailto:thezzzshot@gmail.com">thezzzshot@gmail.com</a></div>
+        <div class="footer__col"><h3>Policies</h3><a href="#shipping">Shipping</a><a href="#returns">Returns and refunds</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#grievance">Grievance officer</a></div>
+      </nav>
+    </div>
+    <div class="footer__legal"><span>© 2026 The ZZZ Shot. Made in India.</span><span>FSSAI Lic. No. [XXXXXXXXXXXXXX] · GSTIN 27JCMPK7334A1ZH</span></div>
+  </div>
+</footer>
+
+<script src="js/catalog.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

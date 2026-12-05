@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The ZZZ Shot · Cart</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,600..900&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F0C0A}
+a{color:#F2EADF}a:hover{color:#E3A21A}
+.zs-d{font-family:'Big Shoulders','Arial Narrow',sans-serif}
+.zs-btn:hover{background:#F2B53A !important;color:#0F0C0A !important}
+.zs-cream a{color:#1A120D}.zs-cream a:hover{color:#8A5200}
+.zs-lanes{background-image:repeating-linear-gradient(102deg,transparent 0 143px,rgba(242,234,223,.07) 143px 144px)}
+button:focus-visible,a:focus-visible{outline:2px solid #E3A21A;outline-offset:3px}
+.zs-cream a:focus-visible{outline-color:#8A5200}
+@media (max-width:760px){.zs-hide-m{display:none}}
+</style>
+</helmet>
+<div style="position: relative; height: 100vh; min-height: 640px; overflow: hidden; background: #0F0C0A; color: #F2EADF; font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5">
+
+<!-- Page behind (dimmed) -->
+<div aria-hidden="true" class="zs-lanes" style="position: absolute; inset: 0">
+<div style="height: 64px; border-bottom: 1px solid rgba(242,234,223,.12); display: flex; align-items: center; padding: 0 20px"><img src="/_blob/66837c7cfcf2404fe34a7b60412475a6" alt="" style="height: 42px; width: auto"></div>
+<div class="zs-d" style="padding: 56px 20px; font-weight: 900; font-size: clamp(64px, 10vw, 140px); line-height: .86; text-transform: uppercase; max-width: 760px">Two ingredients. One shot.</div>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(8,6,5,.72)"></div>
+
+<!-- Drawer -->
+<aside role="dialog" aria-modal="true" aria-labelledby="cart-title" style="position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: #0F0C0A; border-left: 1px solid rgba(242,234,223,.16); display: flex; flex-direction: column">
+
+<div style="flex: 0 0 auto; height: 64px; padding: 0 8px 0 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(242,234,223,.12)">
+<h2 id="cart-title" class="zs-d" style="margin: 0; font-weight: 900; font-size: 30px; text-transform: uppercase; line-height: 1">Your cart <span style="color: #E3A21A">{{count}}</span></h2>
+<a href="Main.dc.html" aria-label="Close cart" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+</div>
+
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 0 0 auto; padding: 14px 20px; border-bottom: 1px solid rgba(242,234,223,.12); display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px">You are <b>₹XXX</b> away from free shipping.</div>
+<div role="progressbar" aria-label="Progress to free shipping" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" style="height: 6px; background: #24150F; overflow: hidden"><div style="width: 64%; height: 100%; background: #E3A21A; transform: skewX(-24deg); transform-origin: left; margin-left: -4px"></div></div>
+</div>
+
+<ul style="flex: 1 1 auto; overflow-y: auto; margin: 0; padding: 0 20px; list-style: none">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="2">
+<li style="padding: 18px 0; border-bottom: 1px solid rgba(242,234,223,.12); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 14px">
+<img src="{{it.img}}" alt="" style="width: 76px; height: 92px; object-fit: cover; flex: 0 0 76px; background: #24150F">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
+<a href="Product.dc.html" class="zs-d" style="font-weight: 800; font-size: 22px; line-height: 1; text-transform: uppercase; text-decoration: none">{{it.name}}</a>
+<span class="zs-d" style="font-weight: 800; font-size: 20px">₹XXX</span>
+</div>
+<div style="font-size: 13px; color: #8C847C">{{it.pack}}</div>
+<div style="font-size: 13px; color: {{it.modeColor}}; font-weight: 600">{{it.modeLabel}}</div>
+<div style="margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div role="group" aria-label="Quantity" style="display: flex; align-items: center; border: 1px solid rgba(242,234,223,.25); border-radius: 2px; height: 40px">
+<button type="button" onClick="{{it.dec}}" aria-label="Decrease quantity" style="width: 40px; height: 38px; background: none; border: 0; color: #F2EADF; font: inherit; font-size: 18px; cursor: pointer">−</button>
+<span class="zs-d" style="min-width: 22px; text-align: center; font-weight: 800; font-size: 18px">{{it.qty}}</span>
+<button type="button" onClick="{{it.inc}}" aria-label="Increase quantity" style="width: 40px; height: 38px; background: none; border: 0; color: #F2EADF; font: inherit; font-size: 18px; cursor: pointer">+</button>
+</div>
+<button type="button" onClick="{{it.remove}}" style="min-height: 40px; padding: 0 4px; background: none; border: 0; color: #8C847C; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer">Remove</button>
+</div>
+</div>
+</div>
+<sc-if value="{{it.isOnce}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{it.toSub}}" style="min-height: 44px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #24150F; border: 1px dashed rgba(242,234,223,.3); border-radius: 2px; color: #F2EADF; font: inherit; font-size: 13px; text-align: left; cursor: pointer"><span>Subscribe instead and save XX% on this item</span><span style="color: #E3A21A; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 12px">Switch</span></button>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+
+<div class="zs-cream" style="flex: 0 0 auto; background: #F2EADF; color: #1A120D; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase">Subtotal</span><span class="zs-d" style="font-weight: 800; font-size: 30px">₹XXX</span></div>
+<sc-if value="{{hasSub}}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; font-size: 13px; color: #6B6159"><span>Subscription savings</span><span>−₹XX</span></div></sc-if>
+<div style="font-size: 12px; color: #6B6159">Shipping and any discount code at checkout. [Tax note]</div>
+<a class="zs-btn" href="Checkout.dc.html" style="height: 54px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #E3A21A; color: #0F0C0A; border-radius: 2px; font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none">Checkout <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="Shop.dc.html" style="align-self: center; min-height: 36px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600">Continue shopping</a>
+</div>
+</sc-if>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; padding: 40px 20px; display: flex; flex-direction: column; gap: 18px">
+<div class="zs-d" style="font-weight: 900; font-size: 56px; line-height: .9; text-transform: uppercase">Nothing here yet.</div>
+<p style="margin: 0; color: #8C847C">Pick a pack of 1, 3 or 6. Subscribers save XX%.</p>
+<a class="zs-btn" href="Shop.dc.html" style="align-self: flex-start; height: 52px; padding: 0 26px; display: flex; align-items: center; background: #E3A21A; color: #0F0C0A; border-radius: 2px; font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none">Shop Cold Brew</a>
+</div>
+</sc-if>
+
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cartState":{"editor":"enum","options":["filled","empty"],"default":"filled"},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const start = [
+      { id: 'a', name: 'Cold Brew', pack: 'Pack of 6', mode: 'sub', qty: 1, img: '/_blob/2ef1b5169e9b2eb8125a5772ce36283a' },
+      { id: 'b', name: 'Cold Brew', pack: '1 bottle', mode: 'once', qty: 2, img: '/_blob/64aa896f4d1c5bacb541ca1002a7588b' }
+    ];
+    const empty = (this.props.cartState ?? 'filled') === 'empty';
+    const items = empty ? [] : (s.items || start);
+    const set = (next) => this.setState({ items: next });
+    const upd = (id, fn) => set(items.map((x) => (x.id === id ? fn(x) : x)));
+    const count = items.reduce((n, x) => n + x.qty, 0);
+    return {
+      count: count,
+      hasItems: items.length > 0,
+      isEmpty: items.length === 0,
+      hasSub: items.some((x) => x.mode === 'sub'),
+      items: items.map((x) => ({
+        name: x.name, pack: x.pack, qty: x.qty, img: x.img,
+        isOnce: x.mode === 'once',
+        modeLabel: x.mode === 'sub' ? 'Subscription · every X weeks · save XX%' : 'One-time purchase',
+        modeColor: x.mode === 'sub' ? '#E3A21A' : '#8C847C',
+        dec: () => upd(x.id, (y) => ({ ...y, qty: Math.max(1, y.qty - 1) })),
+        inc: () => upd(x.id, (y) => ({ ...y, qty: Math.min(10, y.qty + 1) })),
+        remove: () => set(items.filter((y) => y.id !== x.id)),
+        toSub: () => upd(x.id, (y) => ({ ...y, mode: 'sub' }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

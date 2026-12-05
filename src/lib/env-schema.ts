@@ -1,0 +1,30 @@
+import { z } from 'zod'
+
+/**
+ * Every environment variable the app reads, validated once at startup.
+ * Add new variables here (and to .env.example) so a missing secret fails
+ * loudly at boot instead of at the first request that needs it.
+ */
+export const envSchema = z.object({
+  DATABASE_URL: z
+    .string()
+    .min(1, 'DATABASE_URL is required')
+    .refine((v) => /^postgres(ql)?:\/\//.test(v), 'DATABASE_URL must be a postgres:// URL'),
+  PAYLOAD_SECRET: z.string().min(32, 'PAYLOAD_SECRET must be at least 32 characters'),
+  NEXT_PUBLIC_SITE_URL: z.url(
+    'NEXT_PUBLIC_SITE_URL must be a full URL, e.g. https://thezzzshot.com',
+  ),
+})
+
+export type Env = z.infer<typeof envSchema>
+
+export function parseEnv(raw: Record<string, string | undefined>): Env {
+  const result = envSchema.safeParse(raw)
+  if (!result.success) {
+    const problems = result.error.issues
+      .map((i) => `  - ${i.path.join('.')}: ${i.message}`)
+      .join('\n')
+    throw new Error(`Invalid environment variables:\n${problems}\nSee .env.example.`)
+  }
+  return result.data
+}

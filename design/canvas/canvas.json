@@ -1,0 +1,52 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Cart.dc.html": {"expand": "fill", "h": 900, "is_interactive": true, "title": "Cart drawer · desktop", "w": 1280, "x": 0, "y": 23200},
+    "CartPhone.dc.html": {"h": 844, "is_interactive": true, "title": "Cart drawer · phone", "w": 390, "x": 1360, "y": 23200},
+    "Checkout.dc.html": {"expand": "fill", "h": 808, "is_interactive": true, "title": "Checkout 1 · phone OTP · desktop", "w": 1280, "x": 0, "y": 24700},
+    "CheckoutAddress.dc.html": {"h": 1500, "is_interactive": true, "title": "Checkout 2 · address · desktop", "w": 1280, "x": 1360, "y": 24700},
+    "CheckoutPayment.dc.html": {"h": 1400, "is_interactive": true, "title": "Checkout 3 · payment · desktop", "w": 1280, "x": 2720, "y": 24700},
+    "CheckoutDone.dc.html": {"h": 1100, "is_interactive": true, "title": "Checkout 4 · order placed · desktop", "w": 1280, "x": 4080, "y": 24700},
+    "CheckoutOtpPhone.dc.html": {"h": 1300, "is_interactive": true, "title": "Checkout 1 · phone OTP · phone", "w": 390, "x": 5440, "y": 24700},
+    "CheckoutPhone.dc.html": {"h": 2100, "is_interactive": true, "title": "Checkout 2 · address · phone", "w": 390, "x": 5910, "y": 24700},
+    "CheckoutPaymentPhone.dc.html": {"h": 1800, "is_interactive": true, "title": "Checkout 3 · payment · phone", "w": 390, "x": 6380, "y": 24700},
+    "CheckoutDonePhone.dc.html": {"h": 1700, "is_interactive": true, "title": "Checkout 4 · order placed · phone", "w": 390, "x": 6850, "y": 24700},
+    "Main.dc.html": {"expand": "fill", "h": 4980, "is_interactive": true, "title": "Home · desktop", "w": 1039, "x": 0, "y": 0},
+    "MobileCream.dc.html": {"h": 6558, "is_interactive": true, "title": "Home · phone", "w": 390, "x": 1360, "y": 0},
+    "Product.dc.html": {"expand": "fill", "h": 3212, "is_interactive": true, "title": "Product · desktop", "w": 1280, "x": 0, "y": 14800},
+    "ProductPhone.dc.html": {"h": 4593, "is_interactive": true, "title": "Product · phone", "w": 390, "x": 1360, "y": 14800},
+    "Shop.dc.html": {"expand": "fill", "h": 2455, "is_interactive": true, "title": "Shop · desktop", "w": 1211, "x": 0, "y": 9000},
+    "ShopPhone.dc.html": {"h": 3535, "is_interactive": true, "title": "Shop · phone", "w": 390, "x": 1360, "y": 9000}
+  },
+  "createdOnFiles": {"at": "2026-11-04T15:10:00Z", "v": 1},
+  "designSystems": [],
+  "launch": {"view": "canvas"},
+  "notes": {
+    "t1": {"kind": "title1", "maxW": 1750, "text": "Home", "w": 240, "x": 0, "y": -300},
+    "t2": {"kind": "title1", "maxW": 1750, "text": "Shop", "w": 240, "x": 0, "y": 8700},
+    "t3": {"kind": "title1", "maxW": 1750, "text": "Product page", "w": 240, "x": 0, "y": 14500},
+    "t4": {"kind": "title1", "maxW": 1750, "text": "Cart drawer", "w": 240, "x": 0, "y": 22900},
+    "t5": {"kind": "title1", "maxW": 7240, "text": "Checkout · steps 1 to 4, desktop then phone", "w": 240, "x": 0, "y": 24400}
+  },
+  "order": [
+    "Main.dc.html",
+    "MobileCream.dc.html",
+    "Shop.dc.html",
+    "ShopPhone.dc.html",
+    "Product.dc.html",
+    "ProductPhone.dc.html",
+    "Cart.dc.html",
+    "CartPhone.dc.html",
+    "Checkout.dc.html",
+    "CheckoutAddress.dc.html",
+    "CheckoutPayment.dc.html",
+    "CheckoutDone.dc.html",
+    "CheckoutOtpPhone.dc.html",
+    "CheckoutPhone.dc.html",
+    "CheckoutPaymentPhone.dc.html",
+    "CheckoutDonePhone.dc.html"
+  ],
+  "pages": [],
+  "title": "The ZZZ Shot Website"
+}
