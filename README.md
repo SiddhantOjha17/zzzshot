@@ -2,6 +2,8 @@
 
 D2C store for The ZZZ Shot, an Indian ready-to-drink cold brew coffee shot.
 Product facts, design system and page specs: [`docs/brief.md`](docs/brief.md).
+Where the project stands and what is pending: [`docs/status.md`](docs/status.md).
+Try it yourself: [`docs/testing-guide.md`](docs/testing-guide.md). Before going live: [`docs/launch-checklist.md`](docs/launch-checklist.md).
 
 **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind v4 · Payload CMS 3 (admin at `/admin`) · Postgres.
 Python (`uv`) is used only for offline tooling in [`tools/`](tools).
