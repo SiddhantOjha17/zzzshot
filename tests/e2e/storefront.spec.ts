@@ -106,6 +106,31 @@ test.describe('shop', () => {
     await expect(table.getByRole('row', { name: /price from ₹199/i })).toBeVisible()
   })
 
+  test('picking a pack changes the photo and the price', async ({ page }) => {
+    await page.goto('/shop')
+    const tile = page
+      .locator('article')
+      .filter({ has: page.getByRole('heading', { name: 'Cold Brew', exact: true }) })
+    await expect(tile.getByText('From')).toBeVisible()
+    await expect(tile.locator('img[alt="Three ZZZ Shot Cold Brew bottles"]')).toBeVisible() // the default photo
+
+    await tile.getByRole('button', { name: 'Pack of 6' }).click()
+    await expect(tile.getByRole('button', { name: 'Pack of 6' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect(tile.locator('img[alt="Six ZZZ Shot Cold Brew bottles"]')).toBeVisible()
+    await expect(tile.getByText('Pack of 6 ·')).toBeVisible()
+    await expect(tile.getByText('₹999')).toBeVisible()
+
+    await tile.getByRole('button', { name: '1 bottle' }).click()
+    await expect(tile.locator('img[alt="One ZZZ Shot Cold Brew bottle, 60 ml"]')).toBeVisible()
+    await expect(tile.getByText('₹199')).toBeVisible()
+
+    await tile.getByRole('button', { name: '1 bottle' }).click() // click again to clear the choice
+    await expect(tile.getByText('From')).toBeVisible()
+  })
+
   test('explains subscriptions using the admin-set intervals', async ({ page }) => {
     await page.goto('/shop')
     await expect(page.getByText(/every 2 weeks, 4 weeks or 6 weeks/)).toBeVisible()
@@ -186,6 +211,38 @@ test.describe('product page: Cold Brew', () => {
     await faq.getByText('Does it need to be refrigerated?').click()
     await expect(faq.getByText(/Keep it in the fridge/)).toBeVisible()
     await expect(faq.getByText('140 mg, in one 60 ml bottle.')).toBeHidden()
+  })
+
+  test('the big photo follows the pack you pick', async ({ page }) => {
+    await page.goto('/products/cold-brew')
+    const box = page
+      .locator('[data-surface="cream"]')
+      .filter({ has: page.getByRole('heading', { level: 1 }) })
+    const photo = (alt: string) => page.locator(`img[alt="${alt}"]`) // thumbnails have empty alt, so this is the big one
+
+    // The pre-selected pack of 3 starts with its own photo.
+    await expect(photo('Three ZZZ Shot Cold Brew bottles')).toBeVisible()
+
+    await box.getByRole('button', { name: /pack of 6/i }).click()
+    await expect(photo('Six ZZZ Shot Cold Brew bottles')).toBeVisible()
+    await expect(page.getByRole('button', { name: /show photo 4/i })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+
+    await box.getByRole('button', { name: /1 bottle/i }).click()
+    await expect(photo('One ZZZ Shot Cold Brew bottle, 60 ml')).toBeVisible()
+    await expect(page.getByRole('button', { name: /show photo 1/i })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+
+    // Browsing with a thumbnail still works...
+    await page.getByRole('button', { name: /show photo 2/i }).click()
+    await expect(photo('A chilled ZZZ Shot bottle covered in condensation')).toBeVisible()
+    // ...and picking a pack afterwards takes over again.
+    await box.getByRole('button', { name: /pack of 3/i }).click()
+    await expect(photo('Three ZZZ Shot Cold Brew bottles')).toBeVisible()
   })
 
   test('thumbnails switch the main photo', async ({ page }) => {

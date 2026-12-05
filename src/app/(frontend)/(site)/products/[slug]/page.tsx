@@ -2,8 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { BuyBox } from '@/components/product/buy-box'
-import { Gallery } from '@/components/product/gallery'
+import { ProductPurchase } from '@/components/product/product-purchase'
 import {
   ClaimsStrip,
   HowToDrinkSection,
@@ -65,10 +64,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         aria-label="Buy"
         className="mx-auto flex max-w-site flex-wrap items-start gap-x-10 gap-y-6 pb-14 md:px-5"
       >
-        <div className="min-w-0 flex-[1_1_520px]">
-          <Gallery images={product.images} productName={product.name} />
-        </div>
-        <BuyBox
+        <ProductPurchase
           product={product}
           frequencies={settings.frequencies.map((f) => f.label)}
           taxNote={settings.taxNote}

@@ -35,6 +35,12 @@ export default defineConfig({
     // Never reuse a server: it could be pointed at a different database.
     reuseExistingServer: false,
     timeout: 120_000,
-    env: { ...e2eEnv, NODE_OPTIONS: '--no-deprecation' },
+    env: {
+      ...e2eEnv,
+      NODE_OPTIONS: '--no-deprecation',
+      // Locally the test dev server must not share a build folder (and lock) with your own `pnpm dev`.
+      // CI serves the one production build, so it keeps the default folder.
+      ...(process.env.CI ? {} : { NEXT_DIST_DIR: '.next-e2e' }),
+    },
   },
 })

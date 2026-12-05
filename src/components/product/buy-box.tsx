@@ -23,9 +23,12 @@ type Props = {
   deliveryEstimate: string
   /** The fixed add-to-cart bar for phones. Off for previews that show several buy boxes. */
   mobileBar?: boolean
+  /** Controlled pack choice, so the photo gallery can follow it. Leave out to let the box manage it. */
+  packId?: string
+  onPackChange?: (id: string) => void
 }
 
-function defaultPackId(product: ProductView): string {
+export function defaultPackId(product: ProductView): string {
   const inStock = product.packs.filter((p) => !p.soldOut)
   // The middle pack is the one most people pick; fall back to whatever is left.
   return (inStock[Math.min(1, inStock.length - 1)] ?? product.packs[0])?.id ?? ''
@@ -38,13 +41,17 @@ export function BuyBox({
   taxNote,
   deliveryEstimate,
   mobileBar = true,
+  packId: controlledPackId,
+  onPackChange,
 }: Props) {
   const uid = useId()
   const { dispatch, openCart } = useCart()
   const comingSoon = product.status === 'coming-soon'
   const offered = product.subscriptionDiscountPercent !== null
 
-  const [packId, setPackId] = useState(() => defaultPackId(product))
+  const [ownPackId, setOwnPackId] = useState(() => defaultPackId(product))
+  const packId = controlledPackId ?? ownPackId
+  const setPackId = onPackChange ?? setOwnPackId
   const [mode, setMode] = useState<PurchaseMode>(offered ? 'subscription' : 'one-time')
   const [freq, setFreq] = useState(0)
   const [wantedQty, setQty] = useState(1)

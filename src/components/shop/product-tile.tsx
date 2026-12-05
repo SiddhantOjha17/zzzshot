@@ -2,11 +2,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { EmailSignup } from '@/components/forms/email-signup'
-import { ButtonLink } from '@/components/ui/button'
+import { AvailableTile } from './available-tile'
 import { Eyebrow } from '@/components/ui/eyebrow'
-import { ArrowRightIcon } from '@/components/ui/icons'
 import type { ProductView } from '@/lib/catalogue'
-import { formatINR } from '@/lib/money'
 
 const nameClass = 'font-display text-[38px] leading-[0.95] font-black uppercase md:text-5xl'
 
@@ -62,60 +60,5 @@ export function ProductTile({ product }: { product: ProductView }) {
     )
   }
 
-  return (
-    <article data-surface="cream" className="flex flex-col bg-cream text-ink">
-      <Link
-        href={href}
-        className="relative block aspect-[5/4] overflow-hidden bg-bg"
-        aria-label={product.name}
-      >
-        {photo ? (
-          <Image
-            src={(product.packs.find((p) => p.bottles === 3)?.image ?? photo).src}
-            alt={photo.alt}
-            fill
-            sizes="(min-width: 761px) 45vw, 100vw"
-            className="object-cover"
-          />
-        ) : null}
-        <span className="absolute top-3 left-3 bg-amber px-2.5 py-1 text-[11px] font-bold tracking-[0.12em] text-bg uppercase">
-          Subscribe · save {product.subscriptionDiscountPercent ?? 'XX'}%
-        </span>
-      </Link>
-      <div className="flex flex-1 flex-col gap-4 px-5 py-[22px]">
-        <div className="flex flex-col gap-1">
-          <Eyebrow>{spec}</Eyebrow>
-          <h2 className={nameClass}>
-            <Link href={href} className="no-underline">
-              {product.name}
-            </Link>
-          </h2>
-          {product.shortDescription ? (
-            <p className="text-[15px] text-muted-on-cream">{product.shortDescription}</p>
-          ) : null}
-        </div>
-        <ul className="flex flex-wrap gap-1.5">
-          {product.packs.map((p) => (
-            <li
-              key={p.id}
-              className="border border-ink/25 px-2.5 py-1 text-xs font-semibold tracking-[0.06em] uppercase"
-            >
-              {p.label}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line-on-cream pt-4">
-          <p className="text-sm text-muted-on-cream">
-            From{' '}
-            <b className="font-display text-[32px] font-extrabold text-ink">
-              {formatINR(product.fromPrice)}
-            </b>
-          </p>
-          <ButtonLink href={href} size="sm">
-            Choose pack <ArrowRightIcon size={16} />
-          </ButtonLink>
-        </div>
-      </div>
-    </article>
-  )
+  return <AvailableTile product={product} />
 }

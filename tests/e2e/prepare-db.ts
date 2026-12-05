@@ -24,7 +24,9 @@ await admin.end()
 
 fs.rmSync(E2E_MEDIA_DIR, { recursive: true, force: true })
 // Cached storefront data from an earlier run (another database) must not leak into this one.
-fs.rmSync('.next/dev/cache/fetch-cache', { recursive: true, force: true })
+for (const dir of ['.next/dev/cache/fetch-cache', '.next-e2e/dev/cache/fetch-cache']) {
+  fs.rmSync(dir, { recursive: true, force: true })
+}
 
 const env = { ...process.env, ...e2eEnv, NODE_OPTIONS: '--no-deprecation' }
 execSync('pnpm exec payload migrate', { stdio: 'pipe', env })

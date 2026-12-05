@@ -16,6 +16,8 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  // The browser tests run their own dev server beside yours, so they need their own build folder.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   poweredByHeader: false,
   reactStrictMode: true,
   // Needed because the storefront and /admin are separate root layouts (see src/app/global-not-found.tsx).

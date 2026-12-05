@@ -22,6 +22,7 @@ export default defineConfig([
   },
   globalIgnores([
     '.next/**',
+    '.next-e2e/**',
     'node_modules/**',
     '_originals/**',
     'design/**',
