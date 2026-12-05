@@ -17,3 +17,7 @@ Needs Node >= 24.22.3 (Homebrew keg: `/opt/homebrew/opt/node@24/bin`).
 - Dark theme only, English only, mobile first (design at 390 px, then 1280 px). Tokens live in `src/app/(frontend)/globals.css`.
 - `design/` and `prototype/` are references, not production code. Do not commit `_originals/` or `.env`.
 - Placeholders in square brackets (`[Tax note]`) mean the owners have not supplied the fact: keep them visible, never guess.
+- UI: build with the primitives in `src/components/ui` (Button, TextField, CreamSurface, ...). Cream surfaces use `CreamSurface` and the `on-cream:` Tailwind variant. Add new primitives to `/dev/ui` and cover them in `tests/e2e/shell.spec.ts` (axe runs on those pages).
+- Prices are integer paise, `null` until the owners set them; render with `formatINR` so null shows `₹XXX`.
+- `src/lib/site-settings.ts` is a placeholder seam: Step 3 replaces it with a Payload global without changing callers.
+- Next 16 caches optimised images: after replacing a file in `public/`, delete `.next/dev/cache/images`.

@@ -18,6 +18,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Needed because the storefront and /admin are separate root layouts (see src/app/global-not-found.tsx).
+  experimental: { globalNotFound: true },
   images: {
     formats: ['image/avif', 'image/webp'],
     localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/images/**' }],

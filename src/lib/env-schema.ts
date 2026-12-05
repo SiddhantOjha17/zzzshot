@@ -11,6 +11,8 @@ export const envSchema = z.object({
     .min(1, 'DATABASE_URL is required')
     .refine((v) => /^postgres(ql)?:\/\//.test(v), 'DATABASE_URL must be a postgres:// URL'),
   PAYLOAD_SECRET: z.string().min(32, 'PAYLOAD_SECRET must be at least 32 characters'),
+  /** '1' exposes the /dev/ui component preview. Leave unset in production. */
+  UI_PREVIEW: z.enum(['0', '1']).optional(),
   NEXT_PUBLIC_SITE_URL: z.url(
     'NEXT_PUBLIC_SITE_URL must be a full URL, e.g. https://thezzzshot.com',
   ),

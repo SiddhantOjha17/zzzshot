@@ -1,27 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import { Big_Shoulders, Instrument_Sans } from 'next/font/google'
 import type { ReactNode } from 'react'
 
+import { fontVariables } from '@/app/fonts'
 import { env } from '@/env'
 
 import './globals.css'
-
-const display = Big_Shoulders({
-  subsets: ['latin'],
-  axes: ['opsz'],
-  weight: 'variable',
-  variable: '--font-big-shoulders',
-  display: 'swap',
-  // next/font has no metrics for this family; the 'Arial Narrow' fallback in the theme is used instead.
-  adjustFontFallback: false,
-})
-
-const sans = Instrument_Sans({
-  subsets: ['latin'],
-  weight: 'variable',
-  variable: '--font-instrument-sans',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
@@ -36,7 +19,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={fontVariables}>
       <body>{children}</body>
     </html>
   )

@@ -24,6 +24,10 @@
   --container-site: 1240px;
 }
 
+/* Cream accent surfaces (brief section 3): anything inside data-surface="cream"
+   can use the on-cream: variant to swap to its dark-ink styling. */
+@custom-variant on-cream (&:where([data-surface='cream'], [data-surface='cream'] *));
+
 @layer base {
   html {
     color-scheme: dark;
@@ -38,6 +42,46 @@
   :focus-visible {
     outline: 2px solid var(--color-amber);
     outline-offset: 3px;
+  }
+  [data-surface='cream'] :focus-visible {
+    outline-color: var(--color-amber-on-cream);
+  }
+  /* A modal dialog (cart, menu) must not let the page scroll behind it. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@utility animate-drawer-in {
+  animation: drawer-in 0.22s ease-out;
+}
+@utility animate-drawer-in-left {
+  animation: drawer-in-left 0.22s ease-out;
+}
+@utility animate-fade-in {
+  animation: fade-in 0.22s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

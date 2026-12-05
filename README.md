@@ -44,6 +44,11 @@ To go live, point `DATABASE_URL` at the managed Postgres (Neon, Supabase, ...) a
 Nothing else changes. Uploaded media is stored on local disk in dev; production needs S3-compatible
 storage (Cloudflare R2 or Vercel Blob), added with the media step.
 
+## UI preview
+
+With `UI_PREVIEW=1` (set in `.env.example`, Playwright and CI) `/dev/ui` shows every primitive and the cart
+drawer with fixture data. Without the flag it is a 404, so never set it in production.
+
 ## Environment
 
 All variables are validated at startup in [`src/lib/env-schema.ts`](src/lib/env-schema.ts).
@@ -52,7 +57,10 @@ Add new ones there and to `.env.example`. Never commit `.env`.
 ## Layout
 
 ```
-src/app/(frontend)/   storefront (public site)
+src/app/(frontend)/   storefront (public site); (site)/ is the shell with header, footer, cart drawer
+src/app/global-not-found.tsx   branded 404 for URLs that match no route
+src/components/       ui/ primitives, layout/ shell, cart/ drawer + state
+src/lib/              pure logic: cart reducer, money, site facts, env schema
 src/app/(payload)/    Payload admin + REST API (generated; do not edit by hand)
 src/app/api/health    liveness + database check
 src/collections/      Payload collections

@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -86,6 +85,28 @@ def process_image(img: Image.Image, *, real: bool, max_edge: int = MAX_EDGE) -> 
     return img
 
 
+def black_to_transparent(img: Image.Image) -> Image.Image:
+    """Turn a logo on a pure-black background into a transparent cutout.
+
+    Alpha is the brightest channel of each pixel and colour is un-premultiplied, so soft
+    anti-aliased edges and the gold gradient survive without a black halo.
+    """
+    rgb = img.convert("RGB")
+    out: list[tuple[int, int, int, int]] = []
+    for r, g, b in rgb.get_flattened_data():
+        alpha = max(r, g, b)
+        if alpha == 0:
+            out.append((0, 0, 0, 0))
+        else:
+            k = 255 / alpha
+            out.append(
+                (min(255, round(r * k)), min(255, round(g * k)), min(255, round(b * k)), alpha)
+            )
+    result = Image.new("RGBA", rgb.size)
+    result.putdata(out)
+    return result
+
+
 def run(src: Path, out: Path) -> list[dict[str, object]]:
     out.mkdir(parents=True, exist_ok=True)
     manifest: list[dict[str, object]] = []
@@ -111,8 +132,11 @@ def run(src: Path, out: Path) -> list[dict[str, object]]:
         )
     logo = src / "The ZZZ Shot.png"
     if logo.exists():
-        shutil.copyfile(logo, out / "logo-on-dark.png")
-        print("copied logo-on-dark.png (replace with an SVG when the owners supply one)")
+        with Image.open(logo) as original:
+            cutout = black_to_transparent(original)
+        cutout = cutout.crop(cutout.getbbox())  # trim the empty margin
+        cutout.save(out / "logo-on-dark.png", optimize=True)
+        print(f"wrote  logo-on-dark.png  {cutout.width}x{cutout.height}")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
 
