@@ -95,7 +95,22 @@ export async function seed(
       limit: 1,
       depth: 0,
     })
-    if (found.docs[0]) continue
+    const existing = found.docs[0]
+    if (existing) {
+      // Demo mode tops up only what is still empty, so it never overwrites a real price or count.
+      if (demo && (existing.price == null || (existing.stock ?? 0) === 0)) {
+        log(`variant  ${pack.sku} (demo values for empty fields)`)
+        await payload.update({
+          collection: 'variants',
+          id: existing.id,
+          data: {
+            ...(existing.price == null ? { price: DEMO.prices[pack.bottles] } : {}),
+            ...((existing.stock ?? 0) === 0 ? { stock: DEMO.stock } : {}),
+          },
+        })
+      }
+      continue
+    }
     log(`variant  ${pack.sku}`)
     await payload.create({
       collection: 'variants',
@@ -110,6 +125,15 @@ export async function seed(
         paused: false,
         price: demo ? DEMO.prices[pack.bottles] : null,
       },
+    })
+  }
+
+  if (demo && coldBrew.subscriptionDiscountPercent == null) {
+    log('product  cold-brew (demo subscription discount)')
+    await payload.update({
+      collection: 'products',
+      id: coldBrew.id,
+      data: { subscriptionDiscountPercent: DEMO.subscriptionDiscountPercent },
     })
   }
 

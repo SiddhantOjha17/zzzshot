@@ -70,6 +70,30 @@ describe('seed', () => {
     expect(settings.ordersEnabled).toBe(true)
   })
 
+  it('--demo on an already-seeded database fills only what is empty', async () => {
+    await seed(payload)
+    const three = (
+      await payload.find({ collection: 'variants', where: { sku: { equals: 'CB-3' } } })
+    ).docs[0]!
+    await payload.update({ collection: 'variants', id: three.id, data: { price: 777, stock: 0 } })
+    const six = (await payload.find({ collection: 'variants', where: { sku: { equals: 'CB-6' } } }))
+      .docs[0]!
+    await payload.update({ collection: 'variants', id: six.id, data: { price: 888, stock: 5 } })
+
+    await seed(payload, { demo: true })
+
+    const after = Object.fromEntries(
+      (await payload.find({ collection: 'variants' })).docs.map((v) => [v.sku, v]),
+    )
+    expect(after['CB-1']).toMatchObject({ price: 199, stock: 100 }) // was empty: filled
+    expect(after['CB-3']).toMatchObject({ price: 777, stock: 100 }) // owner price kept, empty stock filled
+    expect(after['CB-6']).toMatchObject({ price: 888, stock: 5 }) // nothing empty: untouched
+    const brew = (
+      await payload.find({ collection: 'products', where: { slug: { equals: 'cold-brew' } } })
+    ).docs[0]!
+    expect(brew.subscriptionDiscountPercent).toBe(10)
+  })
+
   it('leaves orders closed by default', async () => {
     await seed(payload)
     const settings = toSiteSettings(await payload.findGlobal({ slug: 'site-settings' }))
