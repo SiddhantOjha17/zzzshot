@@ -12,6 +12,10 @@ export const BRAND = {
   gstin: '27JCMPK7334A1ZH',
 } as const
 
+/** Shown verbatim under the Add to cart button on every product (brief section 2). */
+export const CAFFEINE_WARNING =
+  'Not recommended for children, pregnant or lactating women or persons sensitive to caffeine. Do not consume more than 2 bottles in a day.'
+
 export const MAIN_NAV = [
   { label: 'Shop', href: '/shop' },
   { label: 'Recipes', href: '/recipes' },

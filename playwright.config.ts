@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const baseURL = process.env.E2E_BASE_URL ?? 'http://localhost:3000'
+import { e2eEnv, E2E_PORT } from './tests/e2e/env'
+
+const baseURL = `http://localhost:${E2E_PORT}`
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -26,10 +28,13 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: process.env.CI ? 'pnpm start' : 'pnpm dev',
+    command: process.env.CI
+      ? `pnpm exec next start -p ${E2E_PORT}`
+      : `pnpm exec next dev -p ${E2E_PORT}`,
     url: `${baseURL}/api/health`,
-    reuseExistingServer: !process.env.CI,
-    env: { UI_PREVIEW: '1' },
+    // Never reuse a server: it could be pointed at a different database.
+    reuseExistingServer: false,
     timeout: 120_000,
+    env: { ...e2eEnv, NODE_OPTIONS: '--no-deprecation' },
   },
 })

@@ -2,7 +2,9 @@
 
 import { useState } from 'react'
 
-import { useCart } from '@/components/cart/cart-provider'
+import { CartDrawer } from '@/components/cart/cart-drawer'
+import { CartProvider, useCart } from '@/components/cart/cart-provider'
+import { BuyBox } from '@/components/product/buy-box'
 import { Button, ButtonLink } from '@/components/ui/button'
 import { Eyebrow } from '@/components/ui/eyebrow'
 import { SelectField, TextField } from '@/components/ui/field'
@@ -14,6 +16,7 @@ import { Slab } from '@/components/ui/slab'
 import { CreamSurface } from '@/components/ui/surface'
 import { ZeroWord } from '@/components/ui/zero-device'
 import type { CartLine } from '@/lib/cart'
+import type { ProductView } from '@/lib/catalogue'
 
 // Fixture data for the preview only. Prices are deliberately null (placeholders).
 const SAMPLE: CartLine[] = [
@@ -30,7 +33,9 @@ const SAMPLE: CartLine[] = [
     unitPrice: null,
     compareAtUnitPrice: null,
     subscriptionUnitPrice: null,
-    frequencyLabel: 'Every X weeks',
+    canSubscribe: true,
+    discountPercent: null,
+    frequencyLabel: 'X weeks',
   },
   {
     id: 'cold-brew-1:one-time',
@@ -45,9 +50,66 @@ const SAMPLE: CartLine[] = [
     unitPrice: null,
     compareAtUnitPrice: null,
     subscriptionUnitPrice: null,
+    canSubscribe: true,
+    discountPercent: null,
     frequencyLabel: null,
   },
 ]
+
+const pack = (id: string, bottles: number, over: Partial<ProductView['packs'][number]> = {}) => ({
+  id,
+  label: bottles === 1 ? '1 bottle' : `Pack of ${bottles}`,
+  bottles,
+  price: bottles * 20000,
+  subscriptionPrice: null,
+  image: null,
+  soldOut: false,
+  buyable: true,
+  ...over,
+})
+
+const baseProduct: ProductView = {
+  id: '999',
+  slug: 'fixture',
+  name: 'Fixture Brew',
+  status: 'available',
+  launchMonth: null,
+  shortDescription: 'A product used only to preview states.',
+  volumeMl: 60,
+  caffeineMg: 100,
+  sweetener: null,
+  images: [],
+  subscriptionDiscountPercent: null,
+  ingredients: [],
+  claims: [],
+  blend: [],
+  specs: [],
+  nutrition: { servingSize: '60 ml', servingsPerPack: '1', footnote: '', rows: [] },
+  howToDrink: [],
+  faqs: [],
+  seo: { title: null, description: null, image: null },
+  packs: [],
+  fromPrice: null,
+  fromPerBottle: null,
+}
+
+/** No subscription % set yet: the design's XX% placeholder, option disabled. */
+const NO_DISCOUNT: ProductView = {
+  ...baseProduct,
+  name: 'No discount set',
+  packs: [pack('a1', 1), pack('a3', 3)],
+}
+
+/** Every pack sold out or paused: greyed out, with a notify-me box. */
+const SOLD_OUT: ProductView = {
+  ...baseProduct,
+  name: 'All sold out',
+  subscriptionDiscountPercent: 10,
+  packs: [
+    pack('b1', 1, { soldOut: true, buyable: false }),
+    pack('b3', 3, { soldOut: true, buyable: false }),
+  ],
+}
 
 export function UiPreview() {
   const { dispatch, openCart } = useCart()
@@ -144,7 +206,66 @@ export function UiPreview() {
         </div>
       </section>
 
+      <section aria-labelledby="p-states" className="flex flex-col gap-4">
+        <SectionHeader number="05" id="p-states">
+          Buy box states
+        </SectionHeader>
+        <div className="flex flex-wrap gap-6">
+          <div className="min-w-0 flex-[1_1_400px]" data-testid="state-no-discount">
+            <BuyBox
+              product={NO_DISCOUNT}
+              frequencies={['2 weeks']}
+              taxNote="[Tax note]"
+              deliveryEstimate="[Delivery estimate]"
+              mobileBar={false}
+            />
+          </div>
+          <div className="min-w-0 flex-[1_1_400px]" data-testid="state-sold-out">
+            <BuyBox
+              product={SOLD_OUT}
+              frequencies={['2 weeks']}
+              taxNote="[Tax note]"
+              deliveryEstimate="[Delivery estimate]"
+              mobileBar={false}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="p-closed" className="flex flex-col gap-4">
+        <SectionHeader number="06" id="p-closed">
+          Shop closed (orders off)
+        </SectionHeader>
+        {/* A second cart, switched to "orders closed", so the blocked-checkout state can be seen. */}
+        <CartProvider
+          freeShippingThreshold={null}
+          ordersOpen={false}
+          ordersClosedMessage="Orders open soon."
+          defaultFrequencyLabel="2 weeks"
+        >
+          <ClosedCartDemo />
+          <CartDrawer />
+        </CartProvider>
+      </section>
+
       <KeepRefrigeratedBand />
+    </div>
+  )
+}
+
+function ClosedCartDemo() {
+  const { dispatch, openCart } = useCart()
+  return (
+    <div>
+      <Button
+        variant="ghost"
+        onClick={() => {
+          dispatch({ type: 'replace', lines: SAMPLE })
+          openCart()
+        }}
+      >
+        Open cart with orders closed
+      </Button>
     </div>
   )
 }

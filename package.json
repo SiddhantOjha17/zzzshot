@@ -18,7 +18,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test",
+    "e2e": "pnpm e2e:prepare && playwright test",
     "db:up": "docker compose up -d --wait postgres",
     "db:down": "docker compose down",
     "db:reset": "docker compose down -v && docker compose up -d --wait postgres",
@@ -31,7 +31,8 @@
     "prepare": "husky",
     "db:seed": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed.ts",
     "db:seed:demo": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed.ts demo",
-    "db:import-pincodes": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/import-pincodes.ts"
+    "db:import-pincodes": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/import-pincodes.ts",
+    "e2e:prepare": "tsx tests/e2e/prepare-db.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",

@@ -46,6 +46,12 @@
   [data-surface='cream'] :focus-visible {
     outline-color: var(--color-amber-on-cream);
   }
+  /* Room for the fixed add-to-cart bar on phones so it never covers the footer. */
+  @media (max-width: 760px) {
+    body:has([data-mobile-bar]) {
+      padding-bottom: 72px;
+    }
+  }
   /* A modal dialog (cart, menu) must not let the page scroll behind it. */
   html:has(dialog[open]) {
     overflow: hidden;

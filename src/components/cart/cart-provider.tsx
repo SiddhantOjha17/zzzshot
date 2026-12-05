@@ -15,6 +15,11 @@ type CartContextValue = {
   closeCart: () => void
   /** Paise. null = not decided yet. */
   freeShippingThreshold: number | null
+  /** False until the owners switch orders on (before the FSSAI licence): checkout is blocked. */
+  ordersOpen: boolean
+  ordersClosedMessage: string
+  /** Interval a line gets when it is switched to a subscription, e.g. "2 weeks". */
+  defaultFrequencyLabel: string
 }
 
 const CartContext = createContext<CartContextValue | null>(null)
@@ -24,13 +29,20 @@ const CartContext = createContext<CartContextValue | null>(null)
  * server-validated cart (prices are never trusted from the browser); the drawer
  * and these hooks keep their shape.
  */
+type ProviderSettings = {
+  freeShippingThreshold: number | null
+  ordersOpen: boolean
+  ordersClosedMessage: string
+  defaultFrequencyLabel: string
+}
+
 export function CartProvider({
   children,
   freeShippingThreshold,
-}: {
-  children: ReactNode
-  freeShippingThreshold: number | null
-}) {
+  ordersOpen,
+  ordersClosedMessage,
+  defaultFrequencyLabel,
+}: { children: ReactNode } & ProviderSettings) {
   const [lines, dispatch] = useReducer(cartReducer, [])
   const [isOpen, setOpen] = useState(false)
   const openCart = useCallback(() => setOpen(true), [])
@@ -38,8 +50,29 @@ export function CartProvider({
   const totals = useMemo(() => cartTotals(lines), [lines])
 
   const value = useMemo(
-    () => ({ lines, totals, dispatch, isOpen, openCart, closeCart, freeShippingThreshold }),
-    [lines, totals, isOpen, openCart, closeCart, freeShippingThreshold],
+    () => ({
+      lines,
+      totals,
+      dispatch,
+      isOpen,
+      openCart,
+      closeCart,
+      freeShippingThreshold,
+      ordersOpen,
+      ordersClosedMessage,
+      defaultFrequencyLabel,
+    }),
+    [
+      lines,
+      totals,
+      isOpen,
+      openCart,
+      closeCart,
+      freeShippingThreshold,
+      ordersOpen,
+      ordersClosedMessage,
+      defaultFrequencyLabel,
+    ],
   )
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

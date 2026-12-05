@@ -12,7 +12,12 @@ import { SiteHeader } from './site-header'
 export async function SiteShell({ children }: { children: ReactNode }) {
   const settings = await getSiteSettings()
   return (
-    <CartProvider freeShippingThreshold={settings.freeShippingThreshold}>
+    <CartProvider
+      freeShippingThreshold={settings.freeShippingThreshold}
+      ordersOpen={settings.ordersEnabled}
+      ordersClosedMessage={settings.ordersClosedMessage}
+      defaultFrequencyLabel={settings.frequencies[0]?.label ?? 'X weeks'}
+    >
       <a
         href="#main"
         className="sr-only z-50 bg-amber px-4 py-3 font-bold text-bg focus:not-sr-only focus:fixed focus:top-2 focus:left-2"

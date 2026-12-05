@@ -41,9 +41,15 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm db:migrate
+      # The browser tests use their own seeded database. The build must read the same one,
+      # because pages are rendered from it at build time.
+      - run: pnpm e2e:prepare
       - run: pnpm build
+        env:
+          DATABASE_URL: postgres://zzz:zzz@localhost:5433/zzz_e2e
+          MEDIA_DIR: /tmp/zzz-e2e-media
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm e2e
+      - run: pnpm exec playwright test
 
   tools:
     runs-on: ubuntu-latest

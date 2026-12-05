@@ -2,9 +2,9 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef } from 'react'
 
-import { buttonClasses, ButtonLink } from '@/components/ui/button'
+import { Button, buttonClasses, ButtonLink } from '@/components/ui/button'
 import { ArrowRightIcon, CloseIcon } from '@/components/ui/icons'
 import { QuantityStepper } from '@/components/ui/quantity-stepper'
 import { CreamSurface } from '@/components/ui/surface'
@@ -15,14 +15,8 @@ import { formatINR } from '@/lib/money'
 
 import { useCart } from './cart-provider'
 
-// Until the owners decide the subscription cadence the default is the design's placeholder.
-const DEFAULT_FREQUENCY_LABEL = 'Every X weeks'
-
-/** "Every X weeks" reads "every X weeks" mid-sentence; the X stays a capital. */
-const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
-
 function CartLineItem({ line }: { line: CartLine }) {
-  const { dispatch, closeCart } = useCart()
+  const { dispatch, closeCart, defaultFrequencyLabel } = useCart()
   const isSubscription = line.mode === 'subscription'
   const lineTotal = line.unitPrice === null ? null : line.unitPrice * line.quantity
 
@@ -56,7 +50,7 @@ function CartLineItem({ line }: { line: CartLine }) {
             )}
           >
             {isSubscription
-              ? `Subscription · ${lowerFirst(line.frequencyLabel ?? DEFAULT_FREQUENCY_LABEL)} · save XX%`
+              ? `Subscription · every ${line.frequencyLabel ?? defaultFrequencyLabel} · save ${line.discountPercent ?? 'XX'}%`
               : 'One-time purchase'}
           </div>
           <div className="mt-1.5 flex items-center justify-between gap-3">
@@ -78,19 +72,19 @@ function CartLineItem({ line }: { line: CartLine }) {
           </div>
         </div>
       </div>
-      {!isSubscription ? (
+      {!isSubscription && line.canSubscribe ? (
         <button
           type="button"
           onClick={() =>
             dispatch({
               type: 'switch-to-subscription',
               id: line.id,
-              frequencyLabel: DEFAULT_FREQUENCY_LABEL,
+              frequencyLabel: defaultFrequencyLabel,
             })
           }
           className="flex min-h-11 items-center justify-between gap-3 rounded-[2px] border border-dashed border-cream/30 bg-surface px-3 py-2 text-left text-[13px]"
         >
-          <span>Subscribe instead and save XX% on this item</span>
+          <span>Subscribe instead and save {line.discountPercent ?? 'XX'}% on this item</span>
           <span className="text-xs font-bold tracking-[0.06em] text-amber uppercase">Switch</span>
         </button>
       ) : null}
@@ -99,8 +93,18 @@ function CartLineItem({ line }: { line: CartLine }) {
 }
 
 export function CartDrawer() {
-  const { lines, totals, isOpen, closeCart, freeShippingThreshold } = useCart()
+  const {
+    lines,
+    totals,
+    isOpen,
+    closeCart,
+    freeShippingThreshold,
+    ordersOpen,
+    ordersClosedMessage,
+  } = useCart()
   const ref = useRef<HTMLDialogElement>(null)
+  // Unique so two drawers on one page (the UI preview) never share an id.
+  const titleId = useId()
 
   // The native <dialog> gives us the focus trap, Escape to close and an inert page behind it.
   useEffect(() => {
@@ -119,7 +123,7 @@ export function CartDrawer() {
   return (
     <dialog
       ref={ref}
-      aria-labelledby="cart-title"
+      aria-labelledby={titleId}
       onClose={closeCart}
       // The dialog is exactly as wide as the panel, so a click on the dialog itself is a backdrop click.
       onClick={(e) => e.target === e.currentTarget && closeCart()}
@@ -127,10 +131,7 @@ export function CartDrawer() {
     >
       <div className="flex h-full flex-col">
         <div className="flex h-16 flex-none items-center justify-between border-b border-line pr-2 pl-5">
-          <h2
-            id="cart-title"
-            className="font-display text-[30px] leading-none font-black uppercase"
-          >
+          <h2 id={titleId} className="font-display text-[30px] leading-none font-black uppercase">
             Your cart <span className="text-amber">{totals.count}</span>
           </h2>
           <button
@@ -186,9 +187,20 @@ export function CartDrawer() {
               <p className="text-xs text-muted-on-cream">
                 Shipping and any discount code at checkout. [Tax note]
               </p>
-              <ButtonLink href="/checkout" size="lg" block onClick={closeCart}>
-                Checkout <ArrowRightIcon />
-              </ButtonLink>
+              {ordersOpen ? (
+                <ButtonLink href="/checkout" size="lg" block onClick={closeCart}>
+                  Checkout <ArrowRightIcon />
+                </ButtonLink>
+              ) : (
+                <>
+                  <Button size="lg" block disabled>
+                    Checkout
+                  </Button>
+                  <p role="status" className="text-center text-sm font-semibold">
+                    {ordersClosedMessage}
+                  </p>
+                </>
+              )}
               <button
                 type="button"
                 onClick={closeCart}

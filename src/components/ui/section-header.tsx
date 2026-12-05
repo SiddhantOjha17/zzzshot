@@ -16,7 +16,13 @@ export function SectionHeader({
   tone?: 'dark' | 'surface'
 }) {
   return (
-    <div className={cn('flex items-baseline gap-4 border-b border-line pb-3.5', className)}>
+    <div
+      className={cn(
+        'flex items-baseline gap-4 border-b pb-3.5',
+        tone === 'surface' ? 'border-cream/15' : 'border-line',
+        className,
+      )}
+    >
       <span className="font-display text-[22px] font-extrabold text-amber on-cream:text-amber-on-cream">
         {number}
       </span>

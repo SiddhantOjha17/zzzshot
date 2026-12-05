@@ -17,13 +17,12 @@ export default defineConfig([
   },
   {
     // Command-line scripts talk to the person running them.
-    files: ['scripts/**'],
+    files: ['scripts/**', 'tests/e2e/prepare-db.ts'],
     rules: { 'no-console': 'off' },
   },
   globalIgnores([
     '.next/**',
     'node_modules/**',
-    'prototype/**',
     '_originals/**',
     'design/**',
     'tools/**',

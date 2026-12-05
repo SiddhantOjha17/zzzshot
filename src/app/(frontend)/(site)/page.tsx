@@ -1,16 +1,46 @@
-import { Eyebrow } from '@/components/ui/eyebrow'
+import { HomeShopCard } from '@/components/home/shop-card'
+import {
+  Beans,
+  ComingSoonCard,
+  Hero,
+  HowToDrink,
+  Ingredients,
+  Newsletter,
+  Scoreboard,
+  Story,
+} from '@/components/home/sections'
+import { KeepRefrigeratedBand } from '@/components/ui/keep-refrigerated'
+import { SectionHeader } from '@/components/ui/section-header'
+import { getProducts } from '@/lib/catalogue'
 
-// Foundation placeholder. The real home page is built from design/home.dc.html in Step 4.
-export default function HomePage() {
+export default async function HomePage() {
+  const products = await getProducts()
+  const featured = products.find((p) => p.status === 'available') ?? products[0]
+  const comingSoon = products.filter((p) => p.status === 'coming-soon')
+
   return (
-    <div className="mx-auto flex min-h-[70dvh] max-w-site flex-col justify-center gap-6 px-4 md:px-5">
-      <Eyebrow rule>Cold brew coffee shot · 60 ml</Eyebrow>
-      <h1 className="font-display text-[52px] leading-[0.9] font-black uppercase md:text-[clamp(68px,11vw,156px)] md:leading-[0.86]">
-        Two ingredients. One shot.
-      </h1>
-      <p className="font-display text-2xl font-extrabold tracking-wide text-amber uppercase">
-        Bottoms Up!!!
-      </p>
-    </div>
+    <>
+      <Hero product={featured} />
+      <Scoreboard />
+      <Ingredients product={featured} />
+      <Beans product={featured} />
+      <HowToDrink />
+      <section id="shop" aria-labelledby="shop-h">
+        <div className="mx-auto flex max-w-site flex-col gap-7 px-4 py-12 md:px-5 md:py-[72px]">
+          <SectionHeader number="05" id="shop-h">
+            Shop
+          </SectionHeader>
+          <div className="flex flex-wrap gap-4">
+            {featured ? <HomeShopCard product={featured} /> : null}
+            {comingSoon.map((p) => (
+              <ComingSoonCard key={p.id} product={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+      <KeepRefrigeratedBand />
+      <Story />
+      <Newsletter />
+    </>
   )
 }

@@ -16,6 +16,8 @@ const line = (over: Partial<CartLine> = {}): CartLine => ({
   unitPrice: 1000,
   compareAtUnitPrice: null,
   subscriptionUnitPrice: 800,
+  canSubscribe: true,
+  discountPercent: 20,
   frequencyLabel: null,
   ...over,
 })
@@ -59,6 +61,17 @@ describe('cartReducer', () => {
       compareAtUnitPrice: 1000,
       frequencyLabel: 'Every X weeks',
     })
+  })
+
+  it('does not switch a line whose product has no subscription offer', () => {
+    const lines = [line({ canSubscribe: false })]
+    expect(
+      cartReducer(lines, {
+        type: 'switch-to-subscription',
+        id: lines[0]!.id,
+        frequencyLabel: '2 weeks',
+      }),
+    ).toEqual(lines)
   })
 
   it('merges into an existing subscription line when switching', () => {

@@ -5,10 +5,13 @@ export function Slab({
   n,
   children,
   className,
+  size = 'lg',
 }: {
   n?: string
   children: string
   className?: string
+  /** `lg` is the home page size; `md` is the product page size. */
+  size?: 'lg' | 'md'
 }) {
   return (
     <div
@@ -24,7 +27,14 @@ export function Slab({
           {n}
         </span>
       ) : null}
-      <span className="font-display text-[60px] leading-[0.95] font-black uppercase md:text-[clamp(64px,10vw,128px)]">
+      <span
+        className={cn(
+          'font-display leading-[0.95] font-black uppercase',
+          size === 'lg'
+            ? 'text-[60px] md:text-[clamp(64px,10vw,128px)]'
+            : 'text-[52px] md:text-[clamp(56px,8vw,104px)]',
+        )}
+      >
         {children}
       </span>
     </div>

@@ -19,6 +19,10 @@ export type CartLine = {
   compareAtUnitPrice: number | null
   /** Unit price if this line is switched to a subscription. */
   subscriptionUnitPrice: number | null
+  /** False when the product has no subscription offer, so the Switch button is hidden. */
+  canSubscribe: boolean
+  /** "Save N%" shown on subscription lines. null shows the XX% placeholder. */
+  discountPercent: number | null
   frequencyLabel: string | null
 }
 
@@ -51,7 +55,7 @@ export function cartReducer(lines: CartLine[], action: CartAction): CartLine[] {
       return lines.filter((l) => l.id !== action.id)
     case 'switch-to-subscription': {
       const target = lines.find((l) => l.id === action.id)
-      if (!target || target.mode === 'subscription') return lines
+      if (!target || target.mode === 'subscription' || !target.canSubscribe) return lines
       const switched: CartLine = {
         ...target,
         id: `${target.variantId}:subscription`,

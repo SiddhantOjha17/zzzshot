@@ -4,7 +4,6 @@ pnpm-lock.yaml
 src/payload-types.ts
 src/migrations
 _originals
-prototype
 design
 reference
 tools/uv.lock

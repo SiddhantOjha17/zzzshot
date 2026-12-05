@@ -79,7 +79,7 @@ Add new ones there and to `.env.example`. Never commit `.env`.
 ```
 src/app/(frontend)/   storefront (public site); (site)/ is the shell with header, footer, cart drawer
 src/app/global-not-found.tsx   branded 404 for URLs that match no route
-src/components/       ui/ primitives, layout/ shell, cart/ drawer + state
+src/components/       ui/ primitives, layout/ shell, cart/ drawer + state, home/ shop/ product/ page sections
 src/lib/              pure logic: cart reducer, money, site facts, env schema
 src/app/(payload)/    Payload admin + REST API (generated; do not edit by hand)
 src/app/api/health    liveness + database check
@@ -90,7 +90,6 @@ design/               approved design references (canvas HTML, not production co
 reference/            owners' documents; reference/extracted/ has them as Markdown
 docs/brief.md         the build brief
 tools/                uv project: image pipeline + reference extraction
-prototype/            the old static prototype; deleted once its pages are ported
 _originals/           full-size masters and PDFs (git-ignored, never commit)
 ```
 
