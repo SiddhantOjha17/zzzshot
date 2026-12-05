@@ -37,6 +37,13 @@ The first visit to `/admin` creates the first owner account.
 | `pnpm db:migrate` / `db:migrate:status`    | Apply / inspect migrations                                                                      |
 | `pnpm generate:types`                      | Regenerate `src/payload-types.ts`                                                               |
 
+## The cart
+
+The browser remembers only which packs, how each is bought and how many (`localStorage`, key `zzz.cart.v1`). Every name,
+price, discount and availability check comes from the server (`src/actions/cart.ts` -> `src/lib/cart-pricing.ts`), on load
+and after each change, so editing the browser cannot change a price. Removed or capped items are explained in the cart.
+Browser-only storage cannot send abandoned-cart reminders: see [`docs/launch-checklist.md`](docs/launch-checklist.md).
+
 ## Admin and data
 
 After `pnpm db:seed`, open `/admin`. Admin users are the owners and the developer (one role, full access);

@@ -1,3 +1,4 @@
+import { lineId } from './cart'
 import type { CartLine, PurchaseMode } from './cart'
 import type { Pack, ProductView } from './catalogue'
 
@@ -17,7 +18,7 @@ export function buildCartLine(args: {
   const subscribing = mode === 'subscription'
   const image = pack.image ?? product.images[0] ?? FALLBACK_IMAGE
   return {
-    id: `${pack.id}:${mode}`,
+    id: lineId(pack.id, mode, subscribing ? (args.frequencyLabel ?? null) : null),
     variantId: pack.id,
     productSlug: product.slug,
     name: product.name,
@@ -25,6 +26,7 @@ export function buildCartLine(args: {
     imageSrc: image.src,
     imageAlt: image.alt,
     quantity,
+    maxQuantity: Math.max(1, pack.maxQuantity),
     mode,
     unitPrice: subscribing ? (pack.subscriptionPrice ?? pack.price) : pack.price,
     compareAtUnitPrice: pack.price,

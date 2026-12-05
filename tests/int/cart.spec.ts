@@ -12,6 +12,7 @@ const line = (over: Partial<CartLine> = {}): CartLine => ({
   imageSrc: '/images/pack-3.jpg',
   imageAlt: 'Three bottles',
   quantity: 1,
+  maxQuantity: 10,
   mode: 'one-time',
   unitPrice: 1000,
   compareAtUnitPrice: null,
@@ -30,7 +31,11 @@ describe('cartReducer', () => {
   })
 
   it('keeps one-time and subscription purchases of a pack as separate lines', () => {
-    const sub = line({ id: 'cb-3:subscription', mode: 'subscription' })
+    const sub = line({
+      id: 'cb-3:subscription:2 weeks',
+      mode: 'subscription',
+      frequencyLabel: '2 weeks',
+    })
     expect(cartReducer([line()], { type: 'add', line: sub })).toHaveLength(2)
   })
 
@@ -55,7 +60,7 @@ describe('cartReducer', () => {
       frequencyLabel: 'Every X weeks',
     })
     expect(switched).toMatchObject({
-      id: 'cb-3:subscription',
+      id: 'cb-3:subscription:Every X weeks',
       mode: 'subscription',
       unitPrice: 800,
       compareAtUnitPrice: 1000,
@@ -76,7 +81,7 @@ describe('cartReducer', () => {
 
   it('merges into an existing subscription line when switching', () => {
     const existing = line({
-      id: 'cb-3:subscription',
+      id: 'cb-3:subscription:Every X weeks',
       mode: 'subscription',
       quantity: 2,
       unitPrice: 800,

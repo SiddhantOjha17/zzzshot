@@ -47,9 +47,12 @@ export function BuyBox({
   const [packId, setPackId] = useState(() => defaultPackId(product))
   const [mode, setMode] = useState<PurchaseMode>(offered ? 'subscription' : 'one-time')
   const [freq, setFreq] = useState(0)
-  const [qty, setQty] = useState(1)
+  const [wantedQty, setQty] = useState(1)
 
   const pack = product.packs.find((p) => p.id === packId)
+  // Never more than the pack allows (per-line limit and what is in stock).
+  const maxQty = Math.max(1, pack?.maxQuantity ?? 1)
+  const qty = Math.min(wantedQty, maxQty)
   const subscribing = mode === 'subscription' && offered && pack?.subscriptionPrice != null
   const price = subscribing ? pack?.subscriptionPrice : pack?.price
   const perBottle = price == null || !pack ? null : Math.round(price / pack.bottles)
@@ -210,7 +213,7 @@ export function BuyBox({
             </fieldset>
 
             <div className="flex gap-2.5">
-              <QuantityStepper value={qty} onChange={setQty} size="lg" />
+              <QuantityStepper value={qty} onChange={setQty} max={maxQty} size="lg" />
               <Button size="lg" className="flex-1" disabled={!pack?.buyable} onClick={add}>
                 {addLabel}
               </Button>

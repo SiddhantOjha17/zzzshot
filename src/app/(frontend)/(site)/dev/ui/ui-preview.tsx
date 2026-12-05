@@ -21,7 +21,7 @@ import type { ProductView } from '@/lib/catalogue'
 // Fixture data for the preview only. Prices are deliberately null (placeholders).
 const SAMPLE: CartLine[] = [
   {
-    id: 'cold-brew-6:subscription',
+    id: 'cold-brew-6:subscription:X weeks',
     variantId: 'cold-brew-6',
     productSlug: 'cold-brew',
     name: 'Cold Brew',
@@ -29,6 +29,7 @@ const SAMPLE: CartLine[] = [
     imageSrc: '/images/pack-6.jpg',
     imageAlt: 'Six ZZZ Shot Cold Brew bottles',
     quantity: 1,
+    maxQuantity: 10,
     mode: 'subscription',
     unitPrice: null,
     compareAtUnitPrice: null,
@@ -46,6 +47,7 @@ const SAMPLE: CartLine[] = [
     imageSrc: '/images/bottle-single.jpg',
     imageAlt: 'One ZZZ Shot Cold Brew bottle',
     quantity: 2,
+    maxQuantity: 10,
     mode: 'one-time',
     unitPrice: null,
     compareAtUnitPrice: null,
@@ -65,6 +67,7 @@ const pack = (id: string, bottles: number, over: Partial<ProductView['packs'][nu
   image: null,
   soldOut: false,
   buyable: true,
+  maxQuantity: 10,
   ...over,
 })
 
@@ -106,8 +109,8 @@ const SOLD_OUT: ProductView = {
   name: 'All sold out',
   subscriptionDiscountPercent: 10,
   packs: [
-    pack('b1', 1, { soldOut: true, buyable: false }),
-    pack('b3', 3, { soldOut: true, buyable: false }),
+    pack('b1', 1, { soldOut: true, buyable: false, maxQuantity: 0 }),
+    pack('b3', 3, { soldOut: true, buyable: false, maxQuantity: 0 }),
   ],
 }
 

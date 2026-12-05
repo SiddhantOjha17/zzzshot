@@ -80,6 +80,14 @@ describe('toPack', () => {
       buyable: false,
     })
   })
+  it('caps the quantity at the per-line limit and at what is in stock, without exposing stock', () => {
+    expect(toPack(variant({ stock: 500 }), null).maxQuantity).toBe(10)
+    expect(toPack(variant({ stock: 3 }), null).maxQuantity).toBe(3)
+    expect(toPack(variant({ stock: 0 }), null).maxQuantity).toBe(0)
+    expect(toPack(variant({ stock: 50, paused: true }), null).maxQuantity).toBe(0)
+    expect(toPack(variant({ stock: 3 }), null)).not.toHaveProperty('stock')
+  })
+
   it('cannot be bought without a price, even with stock', () => {
     expect(toPack(variant({ price: null }), 10)).toMatchObject({
       price: null,
@@ -183,7 +191,7 @@ describe('buildCartLine', () => {
       quantity: 2,
     })
     expect(line).toMatchObject({
-      id: '1:subscription',
+      id: '1:subscription:2 weeks',
       unitPrice: 49410,
       compareAtUnitPrice: 54900,
       frequencyLabel: '2 weeks',

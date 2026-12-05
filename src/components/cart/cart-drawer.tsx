@@ -56,6 +56,7 @@ function CartLineItem({ line }: { line: CartLine }) {
           <div className="mt-1.5 flex items-center justify-between gap-3">
             <QuantityStepper
               value={line.quantity}
+              max={line.maxQuantity}
               onChange={(quantity) => dispatch({ type: 'set-quantity', id: line.id, quantity })}
             />
             <button
@@ -96,6 +97,7 @@ export function CartDrawer() {
   const {
     lines,
     totals,
+    notices,
     isOpen,
     closeCart,
     freeShippingThreshold,
@@ -144,12 +146,29 @@ export function CartDrawer() {
           </button>
         </div>
 
+        {notices.length > 0 ? (
+          <ul
+            role="status"
+            className="flex flex-none flex-col gap-1 border-b border-line bg-surface px-5 py-3 text-[13px]"
+          >
+            {notices.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        ) : null}
+
         {lines.length > 0 ? (
           <>
             <div className="flex flex-none flex-col gap-2 border-b border-line px-5 py-3.5 text-[13px]">
-              <p>
-                You are <b>{formatINR(remaining)}</b> away from free shipping.
-              </p>
+              {remaining === 0 ? (
+                <p>
+                  <b>You have free shipping.</b>
+                </p>
+              ) : (
+                <p>
+                  You are <b>{formatINR(remaining)}</b> away from free shipping.
+                </p>
+              )}
               <div
                 role="progressbar"
                 aria-label="Progress to free shipping"

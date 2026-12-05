@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 
 import type { Media, Product, Variant } from '@/payload-types'
 
+import { MAX_LINE_QUANTITY } from './cart'
 import { rupeesToPaise } from './money'
 
 /**
@@ -30,6 +31,11 @@ export type Pack = {
   soldOut: boolean
   /** Can be put in a cart right now. */
   buyable: boolean
+  /**
+   * Most one order line can hold: at most MAX_LINE_QUANTITY, and never more than is in stock.
+   * Deliberately not the raw stock count, which is not public.
+   */
+  maxQuantity: number
 }
 
 export type ProductView = {
@@ -112,6 +118,7 @@ export function toPack(variant: Variant, discountPercent: number | null): Pack {
     image: toImage(variant.image),
     soldOut,
     buyable: !soldOut && price !== null,
+    maxQuantity: soldOut ? 0 : Math.min(MAX_LINE_QUANTITY, variant.stock ?? 0),
   }
 }
 

@@ -2,8 +2,30 @@ export const MAX_LINE_QUANTITY = 10
 
 export type PurchaseMode = 'one-time' | 'subscription'
 
+/**
+ * Same pack bought two ways is two lines; two subscription intervals are two lines too.
+ * The browser keeps only these ids and quantities. Prices always come from the server.
+ */
+export function lineId(
+  variantId: string,
+  mode: PurchaseMode,
+  frequencyLabel: string | null,
+): string {
+  return mode === 'subscription'
+    ? `${variantId}:subscription:${frequencyLabel ?? ''}`
+    : `${variantId}:one-time`
+}
+
+/** What the browser remembers about a line. No names, no prices. */
+export type StoredLine = {
+  variantId: string
+  mode: PurchaseMode
+  frequencyLabel: string | null
+  quantity: number
+}
+
 export type CartLine = {
-  /** `${variantId}:${mode}`: the same pack bought two ways is two lines. */
+  /** See `lineId`. */
   id: string
   variantId: string
   productSlug: string
@@ -12,6 +34,8 @@ export type CartLine = {
   imageSrc: string
   imageAlt: string
   quantity: number
+  /** Most the shopper can add: capped at MAX_LINE_QUANTITY and by what is in stock. */
+  maxQuantity: number
   mode: PurchaseMode
   /** Paise charged per unit. null until the owners set prices. */
   unitPrice: number | null
@@ -33,13 +57,21 @@ export type CartAction =
   | { type: 'remove'; id: string }
   | { type: 'switch-to-subscription'; id: string; frequencyLabel: string }
 
-const clamp = (n: number) => Math.min(MAX_LINE_QUANTITY, Math.max(1, Math.round(n)))
+const clamp = (n: number, max: number = MAX_LINE_QUANTITY) =>
+  Math.min(Math.max(1, max), Math.max(1, Math.round(n)))
+
+export const toStored = (l: CartLine): StoredLine => ({
+  variantId: l.variantId,
+  mode: l.mode,
+  frequencyLabel: l.frequencyLabel,
+  quantity: l.quantity,
+})
 
 function mergeInto(lines: CartLine[], line: CartLine): CartLine[] {
   const existing = lines.find((l) => l.id === line.id)
-  if (!existing) return [...lines, { ...line, quantity: clamp(line.quantity) }]
+  if (!existing) return [...lines, { ...line, quantity: clamp(line.quantity, line.maxQuantity) }]
   return lines.map((l) =>
-    l.id === line.id ? { ...l, quantity: clamp(l.quantity + line.quantity) } : l,
+    l.id === line.id ? { ...l, quantity: clamp(l.quantity + line.quantity, l.maxQuantity) } : l,
   )
 }
 
@@ -50,7 +82,9 @@ export function cartReducer(lines: CartLine[], action: CartAction): CartLine[] {
     case 'add':
       return mergeInto(lines, action.line)
     case 'set-quantity':
-      return lines.map((l) => (l.id === action.id ? { ...l, quantity: clamp(action.quantity) } : l))
+      return lines.map((l) =>
+        l.id === action.id ? { ...l, quantity: clamp(action.quantity, l.maxQuantity) } : l,
+      )
     case 'remove':
       return lines.filter((l) => l.id !== action.id)
     case 'switch-to-subscription': {
@@ -58,7 +92,7 @@ export function cartReducer(lines: CartLine[], action: CartAction): CartLine[] {
       if (!target || target.mode === 'subscription' || !target.canSubscribe) return lines
       const switched: CartLine = {
         ...target,
-        id: `${target.variantId}:subscription`,
+        id: lineId(target.variantId, 'subscription', action.frequencyLabel),
         mode: 'subscription',
         unitPrice: target.subscriptionUnitPrice ?? target.unitPrice,
         compareAtUnitPrice: target.unitPrice,
