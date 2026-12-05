@@ -22,6 +22,8 @@ export default defineConfig({
       MEDIA_DIR: path.join(os.tmpdir(), 'zzz-test-media'),
       PAYLOAD_SECRET: 'test-secret-test-secret-test-secret-123',
       NEXT_PUBLIC_SITE_URL: 'http://localhost:3000',
+      OTP_PROVIDER: 'console',
+      DEV_OTP_CODE: '424242',
     },
   },
 })

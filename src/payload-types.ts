@@ -64,7 +64,6 @@ export type SupportedTimezones =
 export interface Config {
   auth: {
     users: UserAuthOperations;
-    customers: CustomerAuthOperations;
   };
   blocks: {};
   collections: {
@@ -80,6 +79,7 @@ export interface Config {
     pincodes: Pincode;
     subscribers: Subscriber;
     'legal-pages': LegalPage;
+    'otp-challenges': OtpChallenge;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -99,6 +99,7 @@ export interface Config {
     pincodes: PincodesSelect<false> | PincodesSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
+    'otp-challenges': OtpChallengesSelect<false> | OtpChallengesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -118,31 +119,13 @@ export interface Config {
   widgets: {
     collections: CollectionsWidget;
   };
-  user: User | Customer;
+  user: User;
   jobs: {
     tasks: unknown;
     workflows: unknown;
   };
 }
 export interface UserAuthOperations {
-  forgotPassword: {
-    email: string;
-    password: string;
-  };
-  login: {
-    email: string;
-    password: string;
-  };
-  registerFirstUser: {
-    email: string;
-    password: string;
-  };
-  unlock: {
-    email: string;
-    password: string;
-  };
-}
-export interface CustomerAuthOperations {
   forgotPassword: {
     email: string;
     password: string;
@@ -385,6 +368,7 @@ export interface Variant {
 export interface Order {
   id: number;
   orderNumber: string;
+  idempotencyKey?: string | null;
   status: 'awaiting-payment' | 'confirmed' | 'packed' | 'shipped' | 'delivered' | 'cancelled' | 'refunded';
   customer: number | Customer;
   contactPhone: string;
@@ -485,7 +469,6 @@ export interface Customer {
   lastLoginAt?: string | null;
   updatedAt: string;
   createdAt: string;
-  collection: 'customers';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -610,11 +593,15 @@ export interface Pincode {
 export interface Subscriber {
   id: number;
   email: string;
-  source: 'newsletter' | 'notify';
+  source: 'newsletter' | 'notify' | 'area';
   /**
    * For notify-me requests: the product they are waiting for.
    */
   product?: (number | null) | Product;
+  /**
+   * For area requests: the pincode they want us to deliver to.
+   */
+  pincode?: string | null;
   unsubscribed?: boolean | null;
   dedupeKey?: string | null;
   updatedAt: string;
@@ -651,6 +638,30 @@ export interface LegalPage {
    */
   lastUpdated?: string | null;
   metaDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Sign-in codes that were sent. For debugging and abuse checks only.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "otp-challenges".
+ */
+export interface OtpChallenge {
+  id: number;
+  phone: string;
+  codeHash: string;
+  /**
+   * When the code was sent. Rate limits count from this.
+   */
+  sentAt: string;
+  expiresAt: string;
+  attempts: number;
+  consumedAt?: string | null;
+  /**
+   * Keyed hash of the requester, for rate limits. Not the IP.
+   */
+  ipHash?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -725,17 +736,16 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'legal-pages';
         value: number | LegalPage;
+      } | null)
+    | ({
+        relationTo: 'otp-challenges';
+        value: number | OtpChallenge;
       } | null);
   globalSlug?: string | null;
-  user:
-    | {
-        relationTo: 'users';
-        value: number | User;
-      }
-    | {
-        relationTo: 'customers';
-        value: number | Customer;
-      };
+  user: {
+    relationTo: 'users';
+    value: number | User;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -745,15 +755,10 @@ export interface PayloadLockedDocument {
  */
 export interface PayloadPreference {
   id: number;
-  user:
-    | {
-        relationTo: 'users';
-        value: number | User;
-      }
-    | {
-        relationTo: 'customers';
-        value: number | Customer;
-      };
+  user: {
+    relationTo: 'users';
+    value: number | User;
+  };
   key?: string | null;
   value?:
     | {
@@ -925,6 +930,7 @@ export interface VariantsSelect<T extends boolean = true> {
  */
 export interface OrdersSelect<T extends boolean = true> {
   orderNumber?: T;
+  idempotencyKey?: T;
   status?: T;
   customer?: T;
   contactPhone?: T;
@@ -1083,6 +1089,7 @@ export interface SubscribersSelect<T extends boolean = true> {
   email?: T;
   source?: T;
   product?: T;
+  pincode?: T;
   unsubscribed?: T;
   dedupeKey?: T;
   updatedAt?: T;
@@ -1098,6 +1105,21 @@ export interface LegalPagesSelect<T extends boolean = true> {
   body?: T;
   lastUpdated?: T;
   metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "otp-challenges_select".
+ */
+export interface OtpChallengesSelect<T extends boolean = true> {
+  phone?: T;
+  codeHash?: T;
+  sentAt?: T;
+  expiresAt?: T;
+  attempts?: T;
+  consumedAt?: T;
+  ipHash?: T;
   updatedAt?: T;
   createdAt?: T;
 }

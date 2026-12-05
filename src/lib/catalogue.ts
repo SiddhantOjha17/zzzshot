@@ -1,6 +1,7 @@
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
+import type { Payload } from 'payload'
 
 import type { Media, Product, Variant } from '@/payload-types'
 
@@ -182,8 +183,8 @@ export function toProductView(doc: Product, variants: Variant[]): ProductView {
   }
 }
 
-async function loadProducts(): Promise<ProductView[]> {
-  const payload = await getPayload({ config })
+/** Reads the catalogue straight from the database (uncached). Checkout uses this so money is never decided from a cache. */
+export async function loadProducts(payload: Payload): Promise<ProductView[]> {
   const [products, variants] = await Promise.all([
     payload.find({
       collection: 'products',
@@ -199,7 +200,11 @@ async function loadProducts(): Promise<ProductView[]> {
 }
 
 // Cached across requests. Saving a product or pack in the admin invalidates the 'products' tag.
-const cachedProducts = unstable_cache(loadProducts, ['catalogue-products'], { tags: ['products'] })
+const cachedProducts = unstable_cache(
+  async () => loadProducts(await getPayload({ config })),
+  ['catalogue-products'],
+  { tags: ['products'] },
+)
 
 /** All visible products, in the order the owners set. */
 export const getProducts = (): Promise<ProductView[]> => cachedProducts()

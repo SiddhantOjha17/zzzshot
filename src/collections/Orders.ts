@@ -49,6 +49,13 @@ export const Orders: CollectionConfig = {
       admin: { readOnly: true, position: 'sidebar' },
     },
     {
+      name: 'idempotencyKey',
+      type: 'text',
+      unique: true,
+      index: true,
+      admin: { hidden: true, readOnly: true },
+    },
+    {
       name: 'status',
       type: 'select',
       required: true,

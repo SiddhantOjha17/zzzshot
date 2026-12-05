@@ -9,9 +9,11 @@ import { cn } from '@/lib/cn'
 
 type Props = {
   id: string
-  source: 'newsletter' | 'notify'
+  source: 'newsletter' | 'notify' | 'area'
   /** Required for notify-me: the product the person is waiting for. */
   productId?: string
+  /** For area requests: the pincode we do not deliver to yet. */
+  pincode?: string
   /** Visible label above the field. */
   label: string
   buttonLabel: string
@@ -26,6 +28,7 @@ export function EmailSignup({
   id,
   source,
   productId,
+  pincode,
   label,
   buttonLabel,
   variant = 'primary',
@@ -42,6 +45,7 @@ export function EmailSignup({
       </label>
       <input type="hidden" name="source" value={source} />
       {productId ? <input type="hidden" name="productId" value={productId} /> : null}
+      {pincode ? <input type="hidden" name="pincode" value={pincode} /> : null}
       {/* Honeypot, hidden from people and from assistive tech. */}
       <input
         type="text"

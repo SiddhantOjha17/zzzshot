@@ -44,6 +44,20 @@ price, discount and availability check comes from the server (`src/actions/cart.
 and after each change, so editing the browser cannot change a price. Removed or capped items are explained in the cart.
 Browser-only storage cannot send abandoned-cart reminders: see [`docs/launch-checklist.md`](docs/launch-checklist.md).
 
+## Sign-in and checkout
+
+Shoppers sign in with a phone OTP (no password) and check out in three steps: mobile number, address, payment.
+Everything that decides money is recomputed on the server (`src/lib/checkout.ts`): the browser only says who,
+where and which method. Stock and discount use are claimed atomically (`src/lib/reserve.ts`), so the last pack
+can never be sold twice.
+
+- **OTP delivery** is behind a small interface (`src/lib/otp.ts`). With `OTP_PROVIDER=console` the code is printed in
+  the server log (and `DEV_OTP_CODE=424242` fixes it for tests). That mode is refused on any real https address.
+  With `OTP_PROVIDER` unset no SMS goes out and sign-in says so: a real provider (MSG91, Firebase...) is still to be connected.
+- **Login** is our own signed cookie (`src/lib/session.ts`), not Payload auth, so it never shares a cookie with an admin login.
+- **Only cash on delivery completes an order for now**; UPI, card and netbanking appear but are disabled until the Razorpay step.
+- Try it locally with `pnpm db:seed:demo` (demo prices and stock, pincodes 400001 / 400050 / 560001, code `WELCOME10`).
+
 ## Admin and data
 
 After `pnpm db:seed`, open `/admin`. Admin users are the owners and the developer (one role, full access);

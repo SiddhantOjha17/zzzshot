@@ -20,6 +20,20 @@ Tick items off as they are done. Add anything new you learn while building.
 - [ ] **Per-line limit of 10** packs; no overall cap per order. Revisit if bulk orders become a problem.
 - [ ] **Subscribe and save %** shows the design's `XX%` placeholder (disabled) until set per product in admin.
 
+## Sign-in and checkout (Step 6)
+
+- [ ] **Connect an SMS provider for OTP** (MSG91, Firebase or another). Indian SMS needs DLT registration and an approved
+      template, which usually takes 1 to 3 weeks: **start this now**. Until then nobody can sign in or check out.
+      `OTP_PROVIDER=console` must never be set in production (the app refuses it on an https address).
+- [ ] The order-placed page says "We will send updates on WhatsApp and SMS". Make that true (Step 11) or reword it.
+- [ ] **Rate limiting.** Codes are limited per phone and per address, but guessing discount codes through the checkout
+      has no limit yet (Step 12).
+- [ ] Old rows in `otp-challenges` pile up. Harmless; clear them periodically.
+- [ ] Stock is claimed in one transaction, then the order is written. If the server dies in between, a few packs stay
+      claimed with no order. Rare; reconcile stock counts in admin if the numbers look off.
+- [ ] An unset shipping fee or COD fee counts as free. Set both before orders open.
+- [ ] Online payments (Step 7) must also release claimed stock when a payment is abandoned.
+
 ## Before the first deploy
 
 - [ ] Production Postgres created (Neon or Supabase). Set `DATABASE_URL`; run `pnpm db:migrate`. Migrations are the

@@ -3,9 +3,9 @@ import type { CollectionConfig } from 'payload'
 import { adminOnly } from '@/access'
 
 /**
- * Storefront shoppers. They sign in with a phone OTP (wired in the checkout step), never
- * a password, and are a separate collection from admin `users` so a customer can never
- * reach /admin. The built-in email/password strategy is switched off.
+ * Storefront shoppers. They sign in with a phone OTP, never a password, and are a separate
+ * collection from admin `users` so a customer can never reach /admin. Sign-in is our own signed
+ * cookie (src/lib/session.ts), not Payload auth, so it never shares a cookie with an admin login.
  */
 export const Customers: CollectionConfig = {
   slug: 'customers',
@@ -14,7 +14,6 @@ export const Customers: CollectionConfig = {
     defaultColumns: ['phone', 'name', 'contactEmail', 'createdAt'],
     group: 'Sales',
   },
-  auth: { disableLocalStrategy: true, tokenExpiration: 60 * 60 * 24 * 30 },
   access: adminOnly,
   fields: [
     {

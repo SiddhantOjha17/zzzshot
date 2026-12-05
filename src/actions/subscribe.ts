@@ -18,6 +18,7 @@ export async function subscribeAction(
     email: formData.get('email'),
     source: formData.get('source'),
     productId: formData.get('productId') ?? undefined,
+    pincode: formData.get('pincode') ?? undefined,
     company: formData.get('company') ?? undefined,
   })
 }

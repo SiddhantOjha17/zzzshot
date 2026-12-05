@@ -23,6 +23,10 @@ type CartContextValue = {
   dispatch: Dispatch<CartAction>
   /** Corrections the server made (sold out, price changed, quantity capped). */
   notices: string[]
+  /** False until the saved cart has been loaded and priced by the server. */
+  hydrated: boolean
+  /** Ask the server to price the cart again (after something may have changed). */
+  refresh: () => void
   isOpen: boolean
   openCart: () => void
   closeCart: () => void
@@ -67,6 +71,7 @@ export function CartProvider({
   const [notices, setNotices] = useState<string[]>([])
   const [isOpen, setOpen] = useState(false)
   const [changes, setChanges] = useState(0)
+  const [hydrated, setHydrated] = useState(false)
 
   const linesRef = useRef(lines)
   useEffect(() => {
@@ -84,6 +89,7 @@ export function CartProvider({
       dispatchLines({ type: 'replace', lines: priced.lines })
       setNotices(priced.notices)
       ready.current = true
+      setHydrated(true)
     } catch {
       if (request !== latestRequest.current) return
       setNotices(['We could not update your cart just now. Check your connection and try again.'])
@@ -93,10 +99,15 @@ export function CartProvider({
   // On load: bring back what this browser had, priced fresh by the server.
   useEffect(() => {
     const stored = parseStoredCart(window.localStorage.getItem(CART_STORAGE_KEY))
-    if (stored.length === 0) ready.current = true
-    // State is only set after the server answers, never synchronously inside this effect.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    else void reprice(stored)
+    if (stored.length === 0) {
+      ready.current = true
+      // Reading localStorage is an external system; there is nothing to wait for when it is empty.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setHydrated(true)
+    } else {
+      // State is only set after the server answers, never synchronously inside this effect.
+      void reprice(stored)
+    }
 
     // Another tab changed the cart.
     const onStorage = (e: StorageEvent) => {
@@ -125,6 +136,7 @@ export function CartProvider({
     if (action.type !== 'replace') setChanges((n) => n + 1)
   }, [])
 
+  const refresh = useCallback(() => setChanges((n) => n + 1), [])
   const openCart = useCallback(() => setOpen(true), [])
   const closeCart = useCallback(() => {
     setOpen(false)
@@ -138,6 +150,8 @@ export function CartProvider({
       totals,
       dispatch,
       notices,
+      hydrated,
+      refresh,
       isOpen,
       openCart,
       closeCart,
@@ -151,6 +165,8 @@ export function CartProvider({
       totals,
       dispatch,
       notices,
+      hydrated,
+      refresh,
       isOpen,
       openCart,
       closeCart,

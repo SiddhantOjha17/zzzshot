@@ -11,6 +11,17 @@ export const envSchema = z.object({
     .min(1, 'DATABASE_URL is required')
     .refine((v) => /^postgres(ql)?:\/\//.test(v), 'DATABASE_URL must be a postgres:// URL'),
   PAYLOAD_SECRET: z.string().min(32, 'PAYLOAD_SECRET must be at least 32 characters'),
+  /**
+   * How OTP codes are delivered. `console` prints them in the server log and is for local
+   * development and tests ONLY (it refuses to start on a real https site). Unset means "no
+   * SMS provider connected": sign-in then reports that SMS is unavailable. Never accepts a code silently.
+   */
+  OTP_PROVIDER: z.enum(['console']).optional(),
+  /** With OTP_PROVIDER=console: use this fixed 6-digit code instead of a random one (tests). */
+  DEV_OTP_CODE: z
+    .string()
+    .regex(/^\d{6}$/, 'DEV_OTP_CODE must be 6 digits')
+    .optional(),
   /** Where uploads are stored on disk. Defaults to ./media. Tests point it at a temp folder. */
   MEDIA_DIR: z.string().min(1).optional(),
   /** '1' exposes the /dev/ui component preview. Leave unset in production. */

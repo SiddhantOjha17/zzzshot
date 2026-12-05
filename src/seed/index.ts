@@ -10,6 +10,8 @@ import {
   COLD_BREW_LITE,
   COLD_BREW_PACKS,
   DEMO,
+  DEMO_DISCOUNTS,
+  DEMO_PINCODES,
   LEGAL_PAGES,
 } from './content'
 
@@ -151,6 +153,35 @@ export async function seed(
       collection: 'legal-pages',
       data: { ...page, body: paragraphs('[Policy text pending from the owners.]') },
     })
+  }
+
+  // Demo delivery coverage, only when asked for and only where missing ---------
+  if (demo) {
+    for (const p of DEMO_PINCODES) {
+      const found = await payload.find({
+        collection: 'pincodes',
+        where: { pincode: { equals: p.pincode } },
+        limit: 1,
+        depth: 0,
+      })
+      if (found.docs[0]) continue
+      log(`pincode  ${p.pincode}`)
+      await payload.create({ collection: 'pincodes', data: p as never })
+    }
+  }
+
+  if (demo) {
+    for (const d of DEMO_DISCOUNTS) {
+      const found = await payload.find({
+        collection: 'discount-codes',
+        where: { code: { equals: d.code } },
+        limit: 1,
+        depth: 0,
+      })
+      if (found.docs[0]) continue
+      log(`discount ${d.code}`)
+      await payload.create({ collection: 'discount-codes', data: d as never })
+    }
   }
 
   // Settings: only on a fresh database, or when explicitly demoing ------------

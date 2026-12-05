@@ -20,7 +20,12 @@ export const Subscribers: CollectionConfig = {
           // Postgres treats NULL product ids as distinct, so newsletter rows would duplicate.
           const product =
             typeof data.product === 'object' && data.product ? data.product.id : data.product
-          data.dedupeKey = [data.email, data.source ?? 'newsletter', product ?? ''].join('|')
+          data.dedupeKey = [
+            data.email,
+            data.source ?? 'newsletter',
+            product ?? '',
+            data.pincode ?? '',
+          ].join('|')
         }
         return data
       },
@@ -36,6 +41,7 @@ export const Subscribers: CollectionConfig = {
       options: [
         { label: 'Newsletter', value: 'newsletter' },
         { label: 'Notify me', value: 'notify' },
+        { label: 'Area request', value: 'area' },
       ],
     },
     {
@@ -45,6 +51,14 @@ export const Subscribers: CollectionConfig = {
       admin: {
         description: 'For notify-me requests: the product they are waiting for.',
         condition: (d) => d?.source === 'notify',
+      },
+    },
+    {
+      name: 'pincode',
+      type: 'text',
+      admin: {
+        description: 'For area requests: the pincode they want us to deliver to.',
+        condition: (d) => d?.source === 'area',
       },
     },
     { name: 'unsubscribed', type: 'checkbox', defaultValue: false },

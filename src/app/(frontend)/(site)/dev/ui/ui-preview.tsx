@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 import { CartDrawer } from '@/components/cart/cart-drawer'
 import { CartProvider, useCart } from '@/components/cart/cart-provider'
+import { OrdersClosed } from '@/components/checkout/checkout-flow'
 import { BuyBox } from '@/components/product/buy-box'
 import { Button, ButtonLink } from '@/components/ui/button'
 import { Eyebrow } from '@/components/ui/eyebrow'
@@ -249,6 +250,15 @@ export function UiPreview() {
           <ClosedCartDemo />
           <CartDrawer />
         </CartProvider>
+      </section>
+
+      <section aria-labelledby="p-checkout-closed" className="flex flex-col gap-4">
+        <SectionHeader number="07" id="p-checkout-closed">
+          Checkout while orders are closed
+        </SectionHeader>
+        <div data-testid="state-checkout-closed">
+          <OrdersClosed message="Orders open soon." />
+        </div>
       </section>
 
       <KeepRefrigeratedBand />

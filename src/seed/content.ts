@@ -159,3 +159,41 @@ export const DEMO = {
   shippingFee: 60,
   codFee: 40,
 }
+
+/**
+ * Demo delivery coverage. Developer-only (loaded by `pnpm db:seed:demo`): the real list is the
+ * owners' to supply (brief open item 6). One serviceable pincode with and without COD, and one
+ * that is deliberately switched off so the "we do not deliver here" message can be tried.
+ */
+export const DEMO_PINCODES = [
+  {
+    pincode: '400001',
+    city: 'Mumbai',
+    state: 'Maharashtra',
+    serviceable: true,
+    codAvailable: true,
+    minDays: 1,
+    maxDays: 3,
+  },
+  {
+    pincode: '400050',
+    city: 'Mumbai',
+    state: 'Maharashtra',
+    serviceable: true,
+    codAvailable: false,
+    minDays: 1,
+    maxDays: 3,
+  },
+  {
+    pincode: '560001',
+    city: 'Bengaluru',
+    state: 'Karnataka',
+    serviceable: false,
+    codAvailable: false,
+    minDays: null,
+    maxDays: null,
+  },
+]
+
+/** A developer-only code for trying the discount box. */
+export const DEMO_DISCOUNTS = [{ code: 'WELCOME10', kind: 'percent' as const, percentOff: 10 }]

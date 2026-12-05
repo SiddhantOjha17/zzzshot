@@ -16,4 +16,7 @@ export const e2eEnv = {
   PAYLOAD_SECRET: 'e2e-secret-e2e-secret-e2e-secret-e2e-1',
   NEXT_PUBLIC_SITE_URL: `http://localhost:${E2E_PORT}`,
   UI_PREVIEW: '1',
+  // Codes are not readable from a browser test, so use a fixed one. Both are refused on a real https site.
+  OTP_PROVIDER: 'console',
+  DEV_OTP_CODE: '424242',
 }

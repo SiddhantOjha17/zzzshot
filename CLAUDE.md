@@ -29,3 +29,8 @@ Needs Node >= 24.22.3 (Homebrew keg: `/opt/homebrew/opt/node@24/bin`).
 - Pages are rendered at build time from the database, so `pnpm build` needs `DATABASE_URL` pointing at a migrated database. After changing the data layer, clear stale cache: `rm -rf .next/dev/cache/fetch-cache` (`pnpm e2e` does this).
 - Media URLs from Payload are absolute (we keep `serverURL`); `relativeMediaUrl` turns them into paths so `next/image` accepts them.
 - Product-page decisions (from the owner): while orders are closed the cart works but checkout is disabled; a sold-out or paused pack is greyed out with a notify-me box; with no "Subscribe and save %" set the option shows the design's XX% placeholder, disabled.
+- Checkout money is decided in `placeOrder` (`src/lib/checkout.ts`) from the database; never trust the browser for prices, fees, discounts or availability. Stock changes use `reserve()` (raw SQL, one transaction), not Payload updates, so call `invalidate('products')` after if you add new stock-changing code.
+- Customers sign in with our own cookie (`src/lib/session.ts`), not Payload auth. `getCustomerId()` is the only way server code should learn who is signed in.
+- OTP tests use `OTP_PROVIDER=console` and `DEV_OTP_CODE=424242`. A phone can request a code once per 30 seconds and five times an hour, so e2e tests use a fresh random phone each time.
+- Playwright: a step section is _named_ like its heading, so `getByLabel('Mobile number')` matches the section and the input. Use `getByRole('textbox', { name })`. The route announcer is also `role=alert`, so filter alerts.
+- A `<form>` cannot contain another `<form>` (the area-request box lives beside the address form for that reason).

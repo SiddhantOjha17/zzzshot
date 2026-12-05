@@ -11,6 +11,7 @@ import { DiscountCodes } from './collections/DiscountCodes'
 import { LegalPages } from './collections/LegalPages'
 import { Media } from './collections/Media'
 import { Orders } from './collections/Orders'
+import { OtpChallenges } from './collections/OtpChallenges'
 import { Pincodes } from './collections/Pincodes'
 import { Products } from './collections/Products'
 import { Subscribers } from './collections/Subscribers'
@@ -43,6 +44,7 @@ export default buildConfig({
     Pincodes,
     Subscribers,
     LegalPages,
+    OtpChallenges,
   ],
   globals: [SiteSettings],
   editor: lexicalEditor(),
