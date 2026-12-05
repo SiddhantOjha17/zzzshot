@@ -5,8 +5,19 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { Addresses } from './collections/Addresses'
+import { Customers } from './collections/Customers'
+import { DiscountCodes } from './collections/DiscountCodes'
+import { LegalPages } from './collections/LegalPages'
 import { Media } from './collections/Media'
+import { Orders } from './collections/Orders'
+import { Pincodes } from './collections/Pincodes'
+import { Products } from './collections/Products'
+import { Subscribers } from './collections/Subscribers'
+import { Subscriptions } from './collections/Subscriptions'
 import { Users } from './collections/Users'
+import { Variants } from './collections/Variants'
+import { SiteSettings } from './globals/SiteSettings'
 import { env } from './env'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -19,7 +30,21 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' · ZZZ Shot admin' },
   },
-  collections: [Users, Media],
+  collections: [
+    Users,
+    Media,
+    Products,
+    Variants,
+    Orders,
+    Customers,
+    Addresses,
+    Subscriptions,
+    DiscountCodes,
+    Pincodes,
+    Subscribers,
+    LegalPages,
+  ],
+  globals: [SiteSettings],
   editor: lexicalEditor(),
   // The storefront does not use GraphQL; leaving it off removes an attack surface.
   graphQL: { disable: true },

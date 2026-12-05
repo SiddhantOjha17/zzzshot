@@ -21,3 +21,7 @@ Needs Node >= 24.22.3 (Homebrew keg: `/opt/homebrew/opt/node@24/bin`).
 - Prices are integer paise, `null` until the owners set them; render with `formatINR` so null shows `₹XXX`.
 - `src/lib/site-settings.ts` is a placeholder seam: Step 3 replaces it with a Payload global without changing callers.
 - Next 16 caches optimised images: after replacing a file in `public/`, delete `.next/dev/cache/images`.
+- Money in the database is rupees (admin-friendly); in app code it is integer paise. Convert with `rupeesToPaise` / `paiseToRupees` in `src/lib/money.ts`. A custom Payload `validate` replaces the built-in one, so re-check `min`/`required` inside it.
+- Payload `--flags` are swallowed by `payload run`; pass options to scripts as plain words (`pnpm db:seed:demo`).
+- Public API access rules live in `src/access/index.ts`; local-API calls from server code bypass them, so test access with `overrideAccess: false` (see `tests/int/payload/sales.spec.ts`).
+- `pnpm test` truncates the `zzz_test` database. Never point `DATABASE_URL`/`TEST_DATABASE_URL` at a real database (names must end `_test`).

@@ -37,6 +37,26 @@ The first visit to `/admin` creates the first owner account.
 | `pnpm db:migrate` / `db:migrate:status`    | Apply / inspect migrations                                                                      |
 | `pnpm generate:types`                      | Regenerate `src/payload-types.ts`                                                               |
 
+## Admin and data
+
+After `pnpm db:seed`, open `/admin`. Admin users are the owners and the developer (one role, full access);
+shoppers are a separate `customers` collection and can never sign in to `/admin`.
+
+| Group     | What lives there                                                                                                                                     |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catalogue | **Products** (copy, nutrition, claims, FAQ, status available / coming soon / hidden) and **Variants** (pack sizes, price, stock count, pause switch) |
+| Sales     | Orders (snapshots, never deletable), Customers, Addresses, Subscriptions, Discount codes                                                             |
+| Content   | Media, Legal pages (shipping, returns, terms, privacy, grievance officer)                                                                            |
+| Marketing | Subscribers (newsletter and "notify me")                                                                                                             |
+| Settings  | **Site settings** (orders on/off, announcement bar, shipping, COD, subscription intervals, tax note, FSSAI), Pincodes, Users                         |
+
+Rules that matter:
+
+- **Orders are closed by default.** `Site settings > Orders > Orders open` stays off until the FSSAI licence is issued.
+- **Prices are rupees in admin** (499 or 499.50); the app converts to integer paise. Empty means "not decided": the site shows `₹XXX` and the pack cannot be bought.
+- The public API only exposes what the storefront needs: products (not hidden), variants without stock, settings, legal pages, media. Orders, customers, codes, pincodes and sign-ups are admin-only.
+- Every collection or field change needs `pnpm db:migrate:create <name>` and the generated files committed.
+
 ## Database: local to production
 
 Schema changes are always migrations (`push` is off), so production is built exactly like local.

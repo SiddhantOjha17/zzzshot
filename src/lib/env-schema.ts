@@ -11,6 +11,8 @@ export const envSchema = z.object({
     .min(1, 'DATABASE_URL is required')
     .refine((v) => /^postgres(ql)?:\/\//.test(v), 'DATABASE_URL must be a postgres:// URL'),
   PAYLOAD_SECRET: z.string().min(32, 'PAYLOAD_SECRET must be at least 32 characters'),
+  /** Where uploads are stored on disk. Defaults to ./media. Tests point it at a temp folder. */
+  MEDIA_DIR: z.string().min(1).optional(),
   /** '1' exposes the /dev/ui component preview. Leave unset in production. */
   UI_PREVIEW: z.enum(['0', '1']).optional(),
   NEXT_PUBLIC_SITE_URL: z.url(

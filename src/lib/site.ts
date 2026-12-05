@@ -10,8 +10,6 @@ export const BRAND = {
   phone: { display: '+91 77380 97899', href: 'tel:+917738097899' },
   email: 'thezzzshot@gmail.com',
   gstin: '27JCMPK7334A1ZH',
-  // Pending from the owners; stays visibly bracketed until supplied.
-  fssaiLicence: null as string | null,
 } as const
 
 export const MAIN_NAV = [

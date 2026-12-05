@@ -64,11 +64,22 @@ export type SupportedTimezones =
 export interface Config {
   auth: {
     users: UserAuthOperations;
+    customers: CustomerAuthOperations;
   };
   blocks: {};
   collections: {
     users: User;
     media: Media;
+    products: Product;
+    variants: Variant;
+    orders: Order;
+    customers: Customer;
+    addresses: Address;
+    subscriptions: Subscription;
+    'discount-codes': DiscountCode;
+    pincodes: Pincode;
+    subscribers: Subscriber;
+    'legal-pages': LegalPage;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +89,16 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
+    variants: VariantsSelect<false> | VariantsSelect<true>;
+    orders: OrdersSelect<false> | OrdersSelect<true>;
+    customers: CustomersSelect<false> | CustomersSelect<true>;
+    addresses: AddressesSelect<false> | AddressesSelect<true>;
+    subscriptions: SubscriptionsSelect<false> | SubscriptionsSelect<true>;
+    'discount-codes': DiscountCodesSelect<false> | DiscountCodesSelect<true>;
+    pincodes: PincodesSelect<false> | PincodesSelect<true>;
+    subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
+    'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -87,19 +108,41 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
   };
-  user: User;
+  user: User | Customer;
   jobs: {
     tasks: unknown;
     workflows: unknown;
   };
 }
 export interface UserAuthOperations {
+  forgotPassword: {
+    email: string;
+    password: string;
+  };
+  login: {
+    email: string;
+    password: string;
+  };
+  registerFirstUser: {
+    email: string;
+    password: string;
+  };
+  unlock: {
+    email: string;
+    password: string;
+  };
+}
+export interface CustomerAuthOperations {
   forgotPassword: {
     email: string;
     password: string;
@@ -164,6 +207,455 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  name: string;
+  /**
+   * The web address: /products/<slug>. Filled in from the name.
+   */
+  slug: string;
+  /**
+   * Coming soon hides buying and shows the notify-me form. Hidden removes it from the site.
+   */
+  status: 'available' | 'coming-soon' | 'hidden';
+  /**
+   * Shown for coming-soon products, e.g. [MONTH].
+   */
+  launchMonth?: string | null;
+  /**
+   * One line under the name.
+   */
+  shortDescription?: string | null;
+  /**
+   * Lower shows first.
+   */
+  sortOrder?: number | null;
+  volumeMl: number;
+  caffeineMg?: number | null;
+  /**
+   * For the comparison table, e.g. "None" or "Monk fruit".
+   */
+  sweetener?: string | null;
+  /**
+   * The first photo is the main one. Leave empty to show a placeholder.
+   */
+  images?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * "Subscribe and save X%". One number for every pack. Empty means this product cannot be subscribed to.
+   */
+  subscriptionDiscountPercent?: number | null;
+  /**
+   * GST rate. Prices you enter are MRP including GST.
+   */
+  gstRatePercent?: number | null;
+  /**
+   * For GST invoices.
+   */
+  hsnCode?: string | null;
+  /**
+   * In label order. Shown as the big slabs.
+   */
+  ingredients?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Allowed claims only. For "Zero sugar" put "Z" in Lead and "ero sugar" in Rest.
+   */
+  claims?:
+    | {
+        lead?: string | null;
+        rest: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The split bar, e.g. Arabica 70% and Robusta 30%. Percentages should add to 100.
+   */
+  blend?:
+    | {
+        name: string;
+        percent: number;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The short list beside the bar: Arabica, Robusta, Roast, Brew.
+   */
+  specs?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  servingSize?: string | null;
+  servingsPerPack?: string | null;
+  /**
+   * Copy values from the nutrition panel document, do not retype from memory. Values are text so "<0.1" and "[__]" work.
+   */
+  nutritionRows?:
+    | {
+        label: string;
+        per100ml: string;
+        perServe: string;
+        rdaPercent: string;
+        /**
+         * Indent as an "of which" line.
+         */
+        indent?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  nutritionFootnote?: string | null;
+  howToDrink?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Answer only from confirmed facts. Use [Answer pending] otherwise.
+   */
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  ogImage?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Pack sizes, prices and stock for each product.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "variants".
+ */
+export interface Variant {
+  id: number;
+  product: number | Product;
+  /**
+   * Shown to customers, e.g. "Pack of 3".
+   */
+  label: string;
+  /**
+   * Bottles in this pack.
+   */
+  bottles: number;
+  sku?: string | null;
+  /**
+   * Shown when this pack is picked.
+   */
+  image?: (number | null) | Media;
+  /**
+   * One-time price in rupees, for example 499. Empty shows ₹XXX and the pack cannot be bought.
+   */
+  price?: number | null;
+  /**
+   * Packs available to sell. Each paid order reduces it.
+   */
+  stock: number;
+  /**
+   * Tick to stop selling this pack even if stock remains.
+   */
+  paused?: boolean | null;
+  sortOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders".
+ */
+export interface Order {
+  id: number;
+  orderNumber: string;
+  status: 'awaiting-payment' | 'confirmed' | 'packed' | 'shipped' | 'delivered' | 'cancelled' | 'refunded';
+  customer: number | Customer;
+  contactPhone: string;
+  contactEmail?: string | null;
+  items: {
+    variant?: (number | null) | Variant;
+    productName: string;
+    packLabel: string;
+    quantity: number;
+    /**
+     * Price per unit when the order was placed.
+     */
+    unitPrice: number;
+    purchaseMode: 'one-time' | 'subscription';
+    frequencyLabel?: string | null;
+    id?: string | null;
+  }[];
+  totals: {
+    /**
+     * In rupees, for example 499 or 499.50. Leave empty until decided.
+     */
+    subtotal: number;
+    /**
+     * In rupees, for example 499 or 499.50. Leave empty until decided.
+     */
+    subscriptionSavings?: number | null;
+    /**
+     * In rupees, for example 499 or 499.50. Leave empty until decided.
+     */
+    discount?: number | null;
+    /**
+     * In rupees, for example 499 or 499.50. Leave empty until decided.
+     */
+    shipping?: number | null;
+    /**
+     * In rupees, for example 499 or 499.50. Leave empty until decided.
+     */
+    codFee?: number | null;
+    /**
+     * What the customer pays, in rupees.
+     */
+    total: number;
+  };
+  /**
+   * Code used, copied as text.
+   */
+  discountCode?: string | null;
+  payment: {
+    method: 'upi' | 'card' | 'netbanking' | 'cod';
+    status: 'unpaid' | 'paid' | 'failed' | 'refunded';
+    razorpayOrderId?: string | null;
+    razorpayPaymentId?: string | null;
+  };
+  shippingAddress: {
+    fullName: string;
+    line1: string;
+    line2: string;
+    landmark?: string | null;
+    city: string;
+    state: string;
+    pincode: string;
+  };
+  /**
+   * Only for business purchases.
+   */
+  gst?: {
+    gstin?: string | null;
+    businessName?: string | null;
+  };
+  tracking?: {
+    courier?: string | null;
+    trackingNumber?: string | null;
+    trackingUrl?: string | null;
+  };
+  /**
+   * Set when this order started or renewed a subscription.
+   */
+  subscription?: (number | null) | Subscription;
+  internalNote?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customers".
+ */
+export interface Customer {
+  id: number;
+  /**
+   * Indian mobile, 10 digits without +91.
+   */
+  phone: string;
+  name?: string | null;
+  /**
+   * Optional, for invoices.
+   */
+  contactEmail?: string | null;
+  lastLoginAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  collection: 'customers';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscriptions".
+ */
+export interface Subscription {
+  id: number;
+  customer: number | Customer;
+  variant: number | Variant;
+  address: number | Address;
+  quantity: number;
+  frequencyLabel: string;
+  /**
+   * Days between deliveries.
+   */
+  intervalDays?: number | null;
+  status: 'active' | 'paused' | 'cancelled';
+  nextDeliveryDate?: string | null;
+  /**
+   * The next delivery is skipped, then this clears.
+   */
+  skipNext?: boolean | null;
+  pausedUntil?: string | null;
+  razorpaySubscriptionId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "addresses".
+ */
+export interface Address {
+  id: number;
+  customer: number | Customer;
+  fullName: string;
+  line1: string;
+  line2: string;
+  landmark?: string | null;
+  city: string;
+  state: string;
+  pincode: string;
+  type?: ('home' | 'work' | 'other') | null;
+  isDefault?: boolean | null;
+  gstin?: string | null;
+  businessName?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "discount-codes".
+ */
+export interface DiscountCode {
+  id: number;
+  /**
+   * Customers type this. Saved in capitals.
+   */
+  code: string;
+  active?: boolean | null;
+  kind: 'percent' | 'fixed';
+  percentOff?: number | null;
+  /**
+   * Rupees off the order.
+   */
+  amountOff?: number | null;
+  /**
+   * Order must be at least this many rupees. Empty for no minimum.
+   */
+  minimumOrderValue?: number | null;
+  startsAt?: string | null;
+  endsAt?: string | null;
+  /**
+   * Total uses allowed across all customers. Empty for unlimited.
+   */
+  maxUses?: number | null;
+  /**
+   * Only customers with no earlier order can use it.
+   */
+  firstOrderOnly?: boolean | null;
+  /**
+   * Counted by checkout. Not editable.
+   */
+  usedCount?: number | null;
+  /**
+   * Internal note, e.g. which campaign it belongs to.
+   */
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Delivery coverage. Bulk-import with: pnpm db:import-pincodes <file.csv>
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pincodes".
+ */
+export interface Pincode {
+  id: number;
+  pincode: string;
+  city?: string | null;
+  state?: string | null;
+  /**
+   * Untick to stop delivering here.
+   */
+  serviceable?: boolean | null;
+  codAvailable?: boolean | null;
+  /**
+   * Earliest delivery, in days.
+   */
+  minDays?: number | null;
+  /**
+   * Latest delivery, in days.
+   */
+  maxDays?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers".
+ */
+export interface Subscriber {
+  id: number;
+  email: string;
+  source: 'newsletter' | 'notify';
+  /**
+   * For notify-me requests: the product they are waiting for.
+   */
+  product?: (number | null) | Product;
+  unsubscribed?: boolean | null;
+  dedupeKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages".
+ */
+export interface LegalPage {
+  id: number;
+  title: string;
+  /**
+   * The web address: /<slug>, e.g. shipping, returns, terms, privacy, grievance-officer.
+   */
+  slug: string;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Moves automatically when the text changes.
+   */
+  lastUpdated?: string | null;
+  metaDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -193,12 +685,57 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'products';
+        value: number | Product;
+      } | null)
+    | ({
+        relationTo: 'variants';
+        value: number | Variant;
+      } | null)
+    | ({
+        relationTo: 'orders';
+        value: number | Order;
+      } | null)
+    | ({
+        relationTo: 'customers';
+        value: number | Customer;
+      } | null)
+    | ({
+        relationTo: 'addresses';
+        value: number | Address;
+      } | null)
+    | ({
+        relationTo: 'subscriptions';
+        value: number | Subscription;
+      } | null)
+    | ({
+        relationTo: 'discount-codes';
+        value: number | DiscountCode;
+      } | null)
+    | ({
+        relationTo: 'pincodes';
+        value: number | Pincode;
+      } | null)
+    | ({
+        relationTo: 'subscribers';
+        value: number | Subscriber;
+      } | null)
+    | ({
+        relationTo: 'legal-pages';
+        value: number | LegalPage;
       } | null);
   globalSlug?: string | null;
-  user: {
-    relationTo: 'users';
-    value: number | User;
-  };
+  user:
+    | {
+        relationTo: 'users';
+        value: number | User;
+      }
+    | {
+        relationTo: 'customers';
+        value: number | Customer;
+      };
   updatedAt: string;
   createdAt: string;
 }
@@ -208,10 +745,15 @@ export interface PayloadLockedDocument {
  */
 export interface PayloadPreference {
   id: number;
-  user: {
-    relationTo: 'users';
-    value: number | User;
-  };
+  user:
+    | {
+        relationTo: 'users';
+        value: number | User;
+      }
+    | {
+        relationTo: 'customers';
+        value: number | Customer;
+      };
   key?: string | null;
   value?:
     | {
@@ -279,6 +821,288 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  status?: T;
+  launchMonth?: T;
+  shortDescription?: T;
+  sortOrder?: T;
+  volumeMl?: T;
+  caffeineMg?: T;
+  sweetener?: T;
+  images?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  subscriptionDiscountPercent?: T;
+  gstRatePercent?: T;
+  hsnCode?: T;
+  ingredients?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  claims?:
+    | T
+    | {
+        lead?: T;
+        rest?: T;
+        id?: T;
+      };
+  blend?:
+    | T
+    | {
+        name?: T;
+        percent?: T;
+        id?: T;
+      };
+  specs?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  servingSize?: T;
+  servingsPerPack?: T;
+  nutritionRows?:
+    | T
+    | {
+        label?: T;
+        per100ml?: T;
+        perServe?: T;
+        rdaPercent?: T;
+        indent?: T;
+        id?: T;
+      };
+  nutritionFootnote?: T;
+  howToDrink?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  metaTitle?: T;
+  metaDescription?: T;
+  ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "variants_select".
+ */
+export interface VariantsSelect<T extends boolean = true> {
+  product?: T;
+  label?: T;
+  bottles?: T;
+  sku?: T;
+  image?: T;
+  price?: T;
+  stock?: T;
+  paused?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders_select".
+ */
+export interface OrdersSelect<T extends boolean = true> {
+  orderNumber?: T;
+  status?: T;
+  customer?: T;
+  contactPhone?: T;
+  contactEmail?: T;
+  items?:
+    | T
+    | {
+        variant?: T;
+        productName?: T;
+        packLabel?: T;
+        quantity?: T;
+        unitPrice?: T;
+        purchaseMode?: T;
+        frequencyLabel?: T;
+        id?: T;
+      };
+  totals?:
+    | T
+    | {
+        subtotal?: T;
+        subscriptionSavings?: T;
+        discount?: T;
+        shipping?: T;
+        codFee?: T;
+        total?: T;
+      };
+  discountCode?: T;
+  payment?:
+    | T
+    | {
+        method?: T;
+        status?: T;
+        razorpayOrderId?: T;
+        razorpayPaymentId?: T;
+      };
+  shippingAddress?:
+    | T
+    | {
+        fullName?: T;
+        line1?: T;
+        line2?: T;
+        landmark?: T;
+        city?: T;
+        state?: T;
+        pincode?: T;
+      };
+  gst?:
+    | T
+    | {
+        gstin?: T;
+        businessName?: T;
+      };
+  tracking?:
+    | T
+    | {
+        courier?: T;
+        trackingNumber?: T;
+        trackingUrl?: T;
+      };
+  subscription?: T;
+  internalNote?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customers_select".
+ */
+export interface CustomersSelect<T extends boolean = true> {
+  phone?: T;
+  name?: T;
+  contactEmail?: T;
+  lastLoginAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "addresses_select".
+ */
+export interface AddressesSelect<T extends boolean = true> {
+  customer?: T;
+  fullName?: T;
+  line1?: T;
+  line2?: T;
+  landmark?: T;
+  city?: T;
+  state?: T;
+  pincode?: T;
+  type?: T;
+  isDefault?: T;
+  gstin?: T;
+  businessName?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscriptions_select".
+ */
+export interface SubscriptionsSelect<T extends boolean = true> {
+  customer?: T;
+  variant?: T;
+  address?: T;
+  quantity?: T;
+  frequencyLabel?: T;
+  intervalDays?: T;
+  status?: T;
+  nextDeliveryDate?: T;
+  skipNext?: T;
+  pausedUntil?: T;
+  razorpaySubscriptionId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "discount-codes_select".
+ */
+export interface DiscountCodesSelect<T extends boolean = true> {
+  code?: T;
+  active?: T;
+  kind?: T;
+  percentOff?: T;
+  amountOff?: T;
+  minimumOrderValue?: T;
+  startsAt?: T;
+  endsAt?: T;
+  maxUses?: T;
+  firstOrderOnly?: T;
+  usedCount?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pincodes_select".
+ */
+export interface PincodesSelect<T extends boolean = true> {
+  pincode?: T;
+  city?: T;
+  state?: T;
+  serviceable?: T;
+  codAvailable?: T;
+  minDays?: T;
+  maxDays?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers_select".
+ */
+export interface SubscribersSelect<T extends boolean = true> {
+  email?: T;
+  source?: T;
+  product?: T;
+  unsubscribed?: T;
+  dedupeKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages_select".
+ */
+export interface LegalPagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  body?: T;
+  lastUpdated?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -316,6 +1140,132 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  /**
+   * Master switch. Leave OFF until the FSSAI licence is issued: while off, nobody can check out.
+   */
+  ordersEnabled?: boolean | null;
+  ordersClosedMessage?: string | null;
+  announcementEnabled?: boolean | null;
+  announcementText?: string | null;
+  announcementLinkLabel?: string | null;
+  announcementLinkHref?: string | null;
+  /**
+   * Free shipping above this order value. Empty = no free shipping.
+   */
+  freeShippingThreshold?: number | null;
+  /**
+   * Flat shipping charge below the threshold.
+   */
+  shippingFee?: number | null;
+  /**
+   * Smallest order accepted. Empty = no minimum.
+   */
+  minimumOrderValue?: number | null;
+  codEnabled?: boolean | null;
+  /**
+   * Added to COD orders.
+   */
+  codFee?: number | null;
+  /**
+   * COD not offered above this. Empty = no limit.
+   */
+  codMaxOrderValue?: number | null;
+  deliveryEstimate?: string | null;
+  /**
+   * Delivery intervals customers can choose.
+   */
+  frequencies?:
+    | {
+        /**
+         * e.g. "2 weeks"
+         */
+        label: string;
+        /**
+         * e.g. 14. Needed before subscriptions can be sold.
+         */
+        intervalDays?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  taxNote?: string | null;
+  /**
+   * Shown in the footer and on product pages. Empty shows a placeholder.
+   */
+  fssaiLicenceNumber?: string | null;
+  registeredAddress?: string | null;
+  dispatchAddress?: string | null;
+  grievanceOfficerName?: string | null;
+  grievanceOfficerEmail?: string | null;
+  grievanceOfficerPhone?: string | null;
+  /**
+   * WhatsApp Business number, when set up.
+   */
+  whatsappNumber?: string | null;
+  /**
+   * Shows a retailer strip. Off until real listings exist.
+   */
+  alsoAvailableEnabled?: boolean | null;
+  alsoAvailableLinks?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  ordersEnabled?: T;
+  ordersClosedMessage?: T;
+  announcementEnabled?: T;
+  announcementText?: T;
+  announcementLinkLabel?: T;
+  announcementLinkHref?: T;
+  freeShippingThreshold?: T;
+  shippingFee?: T;
+  minimumOrderValue?: T;
+  codEnabled?: T;
+  codFee?: T;
+  codMaxOrderValue?: T;
+  deliveryEstimate?: T;
+  frequencies?:
+    | T
+    | {
+        label?: T;
+        intervalDays?: T;
+        id?: T;
+      };
+  taxNote?: T;
+  fssaiLicenceNumber?: T;
+  registeredAddress?: T;
+  dispatchAddress?: T;
+  grievanceOfficerName?: T;
+  grievanceOfficerEmail?: T;
+  grievanceOfficerPhone?: T;
+  whatsappNumber?: T;
+  alsoAvailableEnabled?: T;
+  alsoAvailableLinks?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

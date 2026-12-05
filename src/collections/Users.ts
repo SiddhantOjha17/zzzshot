@@ -6,7 +6,7 @@ import type { CollectionConfig } from 'payload'
  */
 export const Users: CollectionConfig = {
   slug: 'users',
-  admin: { useAsTitle: 'email' },
+  admin: { useAsTitle: 'email', group: 'Settings' },
   auth: {
     tokenExpiration: 60 * 60 * 8, // 8 hours
     maxLoginAttempts: 5,

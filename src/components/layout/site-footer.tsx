@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { InstagramIcon } from '@/components/ui/icons'
 import { BRAND, FOOTER_COLUMNS } from '@/lib/site'
 
-export function SiteFooter() {
+export function SiteFooter({ fssaiLicence }: { fssaiLicence: string | null }) {
   return (
     <footer className="bg-bg">
       <div className="mx-auto flex max-w-site flex-col gap-9 px-4 pt-12 pb-6 md:px-5">
@@ -52,7 +52,7 @@ export function SiteFooter() {
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-1.5 border-t border-line pt-[18px] text-xs text-muted">
           <span>© 2026 {BRAND.name}. Made in India.</span>
           <span>
-            FSSAI Lic. No. {BRAND.fssaiLicence ?? '[XXXXXXXXXXXXXX]'} · GSTIN {BRAND.gstin}
+            FSSAI Lic. No. {fssaiLicence ?? '[XXXXXXXXXXXXXX]'} · GSTIN {BRAND.gstin}
           </span>
         </div>
       </div>

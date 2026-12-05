@@ -22,7 +22,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       <AnnouncementBar announcement={settings.announcement} />
       <SiteHeader />
       <main id="main">{children}</main>
-      <SiteFooter />
+      <SiteFooter fssaiLicence={settings.fssaiLicenceNumber} />
       <CartDrawer />
     </CartProvider>
   )
